@@ -1,2 +1,16 @@
+// Un fichier par composant. L'ordre n'a pas d'effet sur la priorité :
+// tous sont dans la couche components.
 @forward "button";
 @forward "card";
+
+// Page Chef & Philosophy (Akasche)
+@forward "skip-link";
+@forward "eyebrow";
+@forward "site-header";
+@forward "site-footer";
+@forward "intro";
+@forward "profile";
+@forward "quote";
+@forward "awards";
+@forward "feature";
+@forward "cta";

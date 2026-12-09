@@ -1,0 +1,16 @@
+@use "../abstracts" as *;
+
+// Surtitre en capitales dorées, placé avant un titre :
+// <p class="eyebrow">Philosophy 01</p>
+// --muted : en couleur de texte (titre « Achievements »).
+@layer components {
+  .eyebrow {
+    @include caps;
+
+    color: var(--color-primary);
+
+    &--muted {
+      color: var(--color-text);
+    }
+  }
+}

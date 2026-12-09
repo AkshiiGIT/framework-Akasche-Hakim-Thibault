@@ -1,15 +1,55 @@
+// Styles des éléments HTML nus : aucune classe ici.
 @layer base {
+  // Polices auto-hébergées (WOFF2, sous-ensemble latin, axes variables).
+  // Licence SIL OFL 1.1 : voir assets/fonts/LICENSE-*.txt
   @font-face {
-    font-family: Outfit;
-    src: url("../assets/fonts/outfit-latin.woff2") format("woff2");
-    font-weight: 100 900;
+    font-family: "Playfair Display";
+    src: url("../assets/fonts/playfair-display-latin-wght-normal.woff2")
+      format("woff2");
+    font-weight: 400 900;
+    font-style: normal;
     font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F,
+      U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+  }
+
+  @font-face {
+    font-family: "Playfair Display";
+    src: url("../assets/fonts/playfair-display-latin-wght-italic.woff2")
+      format("woff2");
+    font-weight: 400 900;
+    font-style: italic;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F,
+      U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+  }
+
+  @font-face {
+    font-family: Inter;
+    src: url("../assets/fonts/inter-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F,
+      U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  // Défilement doux vers les ancres, seulement si l'utilisateur
+  // n'a pas demandé à réduire les animations.
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
-    font-family: var(--font-family);
+    font-family: var(--font-sans);
     font-size: var(--font-size-m);
-    line-height: 1.6;
+    line-height: 1.7;
     color: var(--color-text);
     background: var(--color-surface);
   }
@@ -17,18 +57,63 @@
   h1,
   h2,
   h3 {
-    line-height: 1.2;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    line-height: 1.1;
+    text-wrap: balance;
   }
 
   h1 {
     font-size: var(--font-size-xl);
+    font-weight: 800;
+    letter-spacing: -0.01em;
   }
 
   h2 {
     font-size: var(--font-size-l);
   }
 
+  p {
+    text-wrap: pretty;
+  }
+
   a {
     color: var(--color-primary);
+  }
+
+  // Extraits de code du guide de style : ils passent à la ligne
+  // plutôt que de créer une zone à défilement horizontal.
+  pre {
+    padding: var(--space-m);
+    border: var(--size-border) solid var(--color-border);
+    background: var(--color-surface-muted);
+    font-size: var(--font-size-m);
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  code {
+    font-family: ui-monospace, monospace;
+  }
+
+  table {
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: var(--space-xs) var(--space-m) var(--space-xs) 0;
+    border-block-end: var(--size-border) solid var(--color-border);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  // Focus toujours visible au clavier, sur tout élément focalisable :
+  // une seule règle pour tout le site. :focus-visible ne s'affiche
+  // pas au clic de souris.
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
   }
 }
