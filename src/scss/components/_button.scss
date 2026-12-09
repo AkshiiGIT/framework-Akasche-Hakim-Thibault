@@ -1,28 +1,66 @@
 @use "../abstracts" as *;
 
+// Bouton : s'applique à <button> comme à <a>.
+// Variantes : --ghost (contour), --link (lien souligné), --raised (blanc
+// avec ombre, posé sur une photo ou en bas de page).
 @layer components {
   .button {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-    padding: var(--space-s) var(--space-l);
-    border: 2px solid var(--color-primary);
-    border-radius: var(--radius-m);
-    background: var(--color-primary);
-    color: var(--color-primary-contrast);
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-
+    @include caps;
     @include focus-ring;
 
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2xs);
+    padding: var(--space-xs) var(--space-l);
+    border: var(--size-border) solid var(--color-primary);
+    border-radius: var(--radius-s);
+    background: var(--color-primary);
+    color: var(--color-primary-contrast);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+
     &:hover {
-      background: color-mix(in oklch, var(--color-primary), black 15%);
+      border-color: var(--color-primary-hover);
+      background: var(--color-primary-hover);
     }
 
     &--ghost {
       background: transparent;
       color: var(--color-primary);
+
+      &:hover {
+        background: var(--color-primary);
+        color: var(--color-primary-contrast);
+      }
+    }
+
+    &--raised {
+      border-color: var(--color-surface-raised);
+      background: var(--color-surface-raised);
+      color: var(--color-text);
+      box-shadow: var(--shadow-s);
+
+      &:hover {
+        border-color: var(--color-primary);
+        background: var(--color-surface-raised);
+      }
+    }
+
+    // Lien en capitales souligné d'un filet doré (« Read the journal »)
+    &--link {
+      padding: var(--space-2xs) 0 var(--space-3xs);
+      border: 0;
+      border-block-end: var(--size-border) solid var(--color-primary);
+      border-radius: 0;
+      background: transparent;
+      color: var(--color-text);
+
+      &:hover {
+        background: transparent;
+        color: var(--color-primary);
+      }
     }
   }
 }

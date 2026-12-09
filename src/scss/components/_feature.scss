@@ -1,0 +1,79 @@
+@use "../abstracts" as *;
+
+// Bloc mis en avant : une photo, puis un panneau gris qui contient
+// un texte et une seconde photo.
+// <section class="feature">
+//   <picture class="feature__media">…</picture>
+//   <div class="feature__panel">
+//     <div class="feature__inner">
+//       <div class="feature__body">titre, texte, lien</div>
+//       <picture class="feature__figure">…</picture>
+//     </div>
+//   </div>
+// </section>
+// Container query : le panneau place texte et photo côte à côte dès
+// qu'il dépasse 34rem, qu'il soit dans une page large ou étroite.
+@layer components {
+  .feature {
+    display: grid;
+    gap: var(--space-m);
+
+    @include from("md") {
+      grid-template-columns: 1fr 2.1fr;
+    }
+
+    &__media img,
+    &__figure img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+
+    &__media img {
+      aspect-ratio: 5 / 6;
+    }
+
+    &__figure img {
+      aspect-ratio: 7 / 6;
+    }
+
+    &__panel {
+      container-type: inline-size;
+      display: grid;
+      align-items: center;
+      background: var(--color-surface-strong);
+    }
+
+    &__inner {
+      display: grid;
+      gap: var(--space-l);
+      padding: var(--space-xl) var(--space-l);
+    }
+
+    &__body {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-m);
+    }
+
+    &__title {
+      font-size: var(--font-size-xl);
+    }
+
+    // Sur ce gris soutenu, le texte secondaire manquerait de
+    // contraste : on garde la couleur de texte principale.
+    &__text {
+      font-size: var(--font-size-s);
+    }
+
+    @container (width > 34rem) {
+      &__inner {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: var(--space-xl);
+        padding: var(--space-xl);
+      }
+    }
+  }
+}

@@ -1,8 +1,8 @@
-@use "sass:map";
 @use "../abstracts" as *;
 
 // Les tokens Sass deviennent des custom properties :
 // --color-primary, --space-m, --font-size-l, --radius-m…
+// Un thème (sombre par exemple) n'a qu'à redéfinir ces propriétés.
 @layer tokens {
   :root {
     @each $name, $value in $colors {
@@ -17,10 +17,24 @@
       --font-size-#{$name}: #{$value};
     }
 
+    @each $name, $value in $font-families {
+      --font-#{$name}: #{$value};
+    }
+
+    @each $name, $value in $trackings {
+      --tracking-#{$name}: #{$value};
+    }
+
     @each $name, $value in $radius {
       --radius-#{$name}: #{$value};
     }
 
-    --font-family: "Outfit", system-ui, sans-serif;
+    @each $name, $value in $sizes {
+      --size-#{$name}: #{$value};
+    }
+
+    @each $name, $value in $shadows {
+      --shadow-#{$name}: #{$value};
+    }
   }
 }

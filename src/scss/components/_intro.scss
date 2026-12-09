@@ -1,0 +1,57 @@
+@use "../abstracts" as *;
+
+// Ouverture de page : surtitre, grand titre, chapeau, et un filet
+// décoratif qui part de la fin du chapeau vers la droite.
+// <header class="intro">
+//   <p class="eyebrow intro__eyebrow">…</p>
+//   <h1 class="intro__title">Sourcing the <span class="intro__accent">Invisible</span></h1>
+//   <p class="intro__lead">…</p>
+// </header>
+@layer components {
+  .intro {
+    display: grid;
+    gap: var(--space-m);
+
+    // La taille vient de la classe, pas de la balise : le guide de
+    // style peut montrer le composant sans ajouter un second h1.
+    &__title {
+      font-size: var(--font-size-3xl);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    // Italique purement visuel : un <span>, pas un <em> (qui
+    // signifierait une insistance à l'oral pour un lecteur d'écran).
+    &__accent {
+      display: block;
+      font-style: italic;
+    }
+
+    &__lead {
+      max-inline-size: var(--size-measure);
+      color: var(--color-text-muted);
+    }
+
+    @include from("md") {
+      grid-template-columns: minmax(0, var(--size-measure)) 1fr;
+      column-gap: var(--space-2xl);
+
+      &__eyebrow,
+      &__title {
+        grid-column: 1 / -1;
+      }
+
+      &__title {
+        margin-block-end: var(--space-l);
+      }
+
+      // Filet aligné sur la dernière ligne du chapeau
+      &::after {
+        content: "";
+        align-self: end;
+        margin-block-end: var(--space-2xs);
+        border-block-start: var(--size-border) solid var(--color-border);
+      }
+    }
+  }
+}

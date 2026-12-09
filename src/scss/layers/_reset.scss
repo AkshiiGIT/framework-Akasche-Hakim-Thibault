@@ -24,15 +24,6 @@
     font: inherit;
   }
 
-  // Seule exception permise à la règle declaration-no-important
-  /* stylelint-disable declaration-no-important */
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
-  /* stylelint-enable declaration-no-important */
+  // Les mouvements réduits sont gérés dans la couche utilities :
+  // pas besoin de !important (voir _utilities.scss).
 }

@@ -1,0 +1,54 @@
+@use "../abstracts" as *;
+
+// Liste de distinctions : une carte blanche avec un titre, une liste
+// de définitions (<dl>) nom / valeur, puis un texte libre.
+// <section class="awards">
+//   <h2 class="eyebrow eyebrow--muted">Achievements</h2>
+//   <dl class="awards__list">
+//     <div class="awards__item">
+//       <dt class="awards__name">…</dt><dd class="awards__value">…</dd>
+//     </div>
+//   </dl>
+//   <p class="awards__text">…</p>
+// </section>
+@layer components {
+  .awards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+    padding: var(--space-xl) var(--space-l);
+    border: var(--size-border) solid var(--color-border);
+    background: var(--color-surface-raised);
+
+    &__list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    &__item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-2xs) var(--space-s);
+      padding-block: var(--space-s);
+      border-block-end: var(--size-border) solid var(--color-border);
+    }
+
+    &__name {
+      font-size: var(--font-size-s);
+    }
+
+    &__value {
+      @include caps;
+
+      margin: 0;
+      color: var(--color-primary);
+    }
+
+    &__text {
+      font-size: var(--font-size-s);
+      color: var(--color-text-muted);
+    }
+  }
+}

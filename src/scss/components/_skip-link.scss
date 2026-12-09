@@ -1,0 +1,24 @@
+@use "../abstracts" as *;
+
+// Lien d'évitement : premier élément focalisable de la page.
+// Hors de l'écran tant qu'il n'a pas le focus, visible dès qu'on
+// arrive dessus avec Tab (critère « focus toujours visible »).
+@layer components {
+  .skip-link {
+    @include caps;
+
+    position: absolute;
+    inset-block-start: var(--space-2xs);
+    inset-inline-start: var(--space-2xs);
+    z-index: 10;
+    padding: var(--space-xs) var(--space-m);
+    background: var(--color-primary);
+    color: var(--color-primary-contrast);
+    text-decoration: none;
+    translate: 0 -200%;
+
+    &:focus {
+      translate: 0;
+    }
+  }
+}

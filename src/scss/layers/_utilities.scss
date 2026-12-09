@@ -8,4 +8,29 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
+
+  // Grand titre d'appel (« Witness the Eclipse »), sur n'importe
+  // quel niveau de titre
+  .text-2xl {
+    font-size: var(--font-size-2xl);
+  }
+
+  // Texte secondaire : 5,5:1 sur le fond de page, à éviter sur
+  // --color-surface-strong
+  .text-muted {
+    color: var(--color-text-muted);
+  }
+
+  // Mouvements réduits (WCAG 2.3.3) sans !important :
+  // - utilities est la dernière couche déclarée, elle l'emporte sur
+  //   components quelle que soit la spécificité ;
+  // - :where() ramène la spécificité à 0, donc une règle utilitaire
+  //   plus ciblée peut encore la préciser si besoin.
+  @media (prefers-reduced-motion: reduce) {
+    :where(*, *::before, *::after) {
+      animation-duration: 0.01ms;
+      animation-iteration-count: 1;
+      transition-duration: 0.01ms;
+    }
+  }
 }
