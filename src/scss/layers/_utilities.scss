@@ -9,18 +9,6 @@
     white-space: nowrap;
   }
 
-  // Grand titre d'appel (« Witness the Eclipse »), sur n'importe
-  // quel niveau de titre
-  .text-2xl {
-    font-size: var(--font-size-2xl);
-  }
-
-  // Texte secondaire : 5,5:1 sur le fond de page, à éviter sur
-  // --color-surface-strong
-  .text-muted {
-    color: var(--color-text-muted);
-  }
-
   // Mouvements réduits (WCAG 2.3.3) sans !important :
   // - utilities est la dernière couche déclarée, elle l'emporte sur
   //   components quelle que soit la spécificité ;

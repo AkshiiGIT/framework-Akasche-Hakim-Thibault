@@ -1,17 +1,17 @@
 @use "../abstracts" as *;
 
-// Portrait : une photo et une carte qui la chevauche en bas à gauche.
-// <div class="profile">
-//   <picture class="profile__media">…</picture>
-//   <div class="profile__card">surtitre, titre, texte</div>
-// </div>
+// Portrait : une photo et sa légende en carte, qui la chevauche.
+// <figure class="profile">
+//   <picture><img class="profile__photo" …></picture>
+//   <figcaption class="profile__card">surtitre, nom, texte</figcaption>
+// </figure>
 // Container query : la carte ne chevauche la photo que si le
 // composant a la place (plus de 30rem), quelle que soit la page.
 @layer components {
   .profile {
     container-type: inline-size;
 
-    &__media img {
+    &__photo {
       inline-size: 100%;
       block-size: auto;
       aspect-ratio: 4 / 5;
@@ -22,22 +22,21 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      gap: var(--space-2xs);
-      margin-block-start: calc(-1 * var(--space-l));
+      gap: var(--space-xs);
+      margin-block-start: calc(-1 * var(--space-xl));
       margin-inline: var(--space-s);
-      padding: var(--space-m);
+      padding: var(--space-l);
       border: var(--size-border) solid var(--color-border);
       background: var(--color-surface-glass);
       backdrop-filter: blur(12px);
     }
 
     &__name {
-      font-size: var(--font-size-l);
+      font-size: var(--font-size-title-s);
       text-transform: uppercase;
     }
 
     &__text {
-      font-size: var(--font-size-s);
       color: var(--color-text-muted);
     }
 
@@ -46,7 +45,7 @@
         inline-size: 70%;
         margin-block-start: calc(-1 * var(--space-2xl));
         margin-inline: var(--space-xl) 0;
-        padding: var(--space-l) var(--space-xl);
+        padding: var(--space-xl);
       }
     }
   }

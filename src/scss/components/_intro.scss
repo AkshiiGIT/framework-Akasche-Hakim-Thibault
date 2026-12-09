@@ -15,7 +15,7 @@
     // La taille vient de la classe, pas de la balise : le guide de
     // style peut montrer le composant sans ajouter un second h1.
     &__title {
-      font-size: var(--font-size-3xl);
+      font-size: var(--font-size-xl);
       font-weight: 800;
       letter-spacing: -0.01em;
     }
@@ -49,7 +49,7 @@
       &::after {
         content: "";
         align-self: end;
-        margin-block-end: var(--space-2xs);
+        margin-block-end: var(--space-xs);
         border-block-start: var(--size-border) solid var(--color-border);
       }
     }

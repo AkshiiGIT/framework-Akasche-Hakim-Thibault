@@ -17,16 +17,16 @@
       --font-size-#{$name}: #{$value};
     }
 
+    @each $name, $value in $radius {
+      --radius-#{$name}: #{$value};
+    }
+
     @each $name, $value in $font-families {
       --font-#{$name}: #{$value};
     }
 
     @each $name, $value in $trackings {
       --tracking-#{$name}: #{$value};
-    }
-
-    @each $name, $value in $radius {
-      --radius-#{$name}: #{$value};
     }
 
     @each $name, $value in $sizes {
@@ -36,5 +36,8 @@
     @each $name, $value in $shadows {
       --shadow-#{$name}: #{$value};
     }
+
+    // Nom du modèle de départ, gardé pour ne rien casser
+    --font-family: var(--font-sans);
   }
 }

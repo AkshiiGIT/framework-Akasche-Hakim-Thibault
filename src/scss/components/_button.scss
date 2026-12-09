@@ -1,18 +1,17 @@
 @use "../abstracts" as *;
 
 // Bouton : s'applique à <button> comme à <a>.
-// Variantes : --ghost (contour), --link (lien souligné), --raised (blanc
-// avec ombre, posé sur une photo ou en bas de page).
+// Variantes : --ghost (contour), --raised (blanc avec ombre),
+// --link (lien en capitales souligné d'un filet doré).
 @layer components {
   .button {
     @include caps;
-    @include focus-ring;
 
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--space-2xs);
-    padding: var(--space-xs) var(--space-l);
+    gap: var(--space-xs);
+    padding: var(--space-s) var(--space-xl);
     border: var(--size-border) solid var(--color-primary);
     border-radius: var(--radius-s);
     background: var(--color-primary);
@@ -48,12 +47,11 @@
       }
     }
 
-    // Lien en capitales souligné d'un filet doré (« Read the journal »)
+    // Hauteur ≥ 24 px grâce au padding (WCAG 2.5.8)
     &--link {
-      padding: var(--space-2xs) 0 var(--space-3xs);
+      padding: var(--space-xs) 0 var(--space-2xs);
       border: 0;
       border-block-end: var(--size-border) solid var(--color-primary);
-      border-radius: 0;
       background: transparent;
       color: var(--color-text);
 

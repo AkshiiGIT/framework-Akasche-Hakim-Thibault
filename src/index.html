@@ -13,136 +13,119 @@
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
 
-    <header class="site-header">
-      <div class="site-header__inner container">
-        <a class="site-header__brand" href="index.html">L'Eclipse</a>
-        <nav class="nav" aria-label="Main">
-          <fw-nav>
-            <button class="nav__toggle" type="button" aria-controls="nav-list" aria-expanded="false">
-              <svg class="nav__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-              <span class="visually-hidden">Navigation</span>
-            </button>
-            <ul class="nav__list" id="nav-list">
-              <li><a class="nav__link" href="menu.html">Menu</a></li>
-              <li><a class="nav__link" href="index.html" aria-current="page">Philosophy</a></li>
-              <li><a class="nav__link" href="journal.html#gallery">Gallery</a></li>
-              <li><a class="nav__link" href="journal.html">Journal</a></li>
-            </ul>
-          </fw-nav>
-        </nav>
-        <a class="site-header__action" href="#reserve">Reserve</a>
-      </div>
+    <header class="site-header container">
+      <a class="site-header__brand" href="index.html">L'Eclipse</a>
+      <nav class="nav" aria-label="Main">
+        <fw-nav>
+          <button class="nav__toggle" type="button" aria-controls="nav-list" aria-expanded="false">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span class="visually-hidden">Navigation</span>
+          </button>
+          <ul class="nav__list" id="nav-list">
+            <li><a class="nav__link" href="menu.html">Menu</a></li>
+            <li><a class="nav__link" href="index.html" aria-current="page">Philosophy</a></li>
+            <!-- Pas de page Gallery dans le projet : du texte, pas un lien mort -->
+            <li class="nav__item">Gallery</li>
+            <li><a class="nav__link" href="journal.html">Journal</a></li>
+          </ul>
+        </fw-nav>
+      </nav>
+      <a class="site-header__action" href="#reserve">Reserve</a>
     </header>
 
-    <main id="content">
+    <main id="content" class="stack">
       <header class="intro container section">
         <p class="eyebrow intro__eyebrow">Philosophy 01</p>
         <h1 class="intro__title">Sourcing the <span class="intro__accent">Invisible</span></h1>
         <p class="intro__lead">At L'Eclipse, we do not merely cook. We curate silence, light, and the raw essence of ingredients that others overlook. Our philosophy, guided by Julian Vane, is a dialogue between the earth and the plate.</p>
       </header>
 
-      <!-- Le bloc du chef et le bloc Micro-Seasonal sont séparés par la
-           même gouttière que leurs colonnes, comme dans la maquette. -->
-      <div class="container stack">
-        <section class="split split--wide-start" aria-labelledby="chef-title">
-          <div class="profile">
-            <picture class="profile__media">
-              <source type="image/avif" srcset="assets/img/chef-julian-vane-640.avif 640w, assets/img/chef-julian-vane-1280.avif 1280w" sizes="(min-width: 78rem) 45rem, (min-width: 48rem) 56vw, 100vw">
-              <img src="assets/img/chef-julian-vane-640.webp" srcset="assets/img/chef-julian-vane-640.webp 640w, assets/img/chef-julian-vane-1280.webp 1280w" sizes="(min-width: 78rem) 45rem, (min-width: 48rem) 56vw, 100vw" width="640" height="800" fetchpriority="high" alt="Julian Vane in a white chef's jacket, standing in a dark kitchen.">
-            </picture>
-            <div class="profile__card">
-              <p class="eyebrow">The Visionary</p>
-              <h2 class="profile__name" id="chef-title">Julian Vane</h2>
-              <p class="profile__text">Three Michelin Stars. A decade of silence. Julian's return to the culinary world marks a shift from complexity to clarity.</p>
-            </div>
-          </div>
-
-          <div class="stack">
-            <figure class="quote quote--card">
-              <blockquote class="quote__text">
-                <p>“Luxury is not the addition of elements, but the removal of noise until only the soul remains.”</p>
-              </blockquote>
-              <figcaption class="quote__caption">Julian Vane</figcaption>
-            </figure>
-
-            <section class="awards" aria-labelledby="awards-title">
-              <h3 class="eyebrow eyebrow--muted" id="awards-title">Achievements</h3>
-              <dl class="awards__list">
-                <div class="awards__item">
-                  <dt class="awards__name">Michelin Distinction</dt>
-                  <dd class="awards__value"><span aria-hidden="true">★★★</span><span class="visually-hidden">3 stars</span></dd>
-                </div>
-                <div class="awards__item">
-                  <dt class="awards__name">S.Pellegrino Global Top 50</dt>
-                  <dd class="awards__value">No. 12</dd>
-                </div>
-                <div class="awards__item">
-                  <dt class="awards__name">Sustainable Gastronomy Award</dt>
-                  <dd class="awards__value">2023</dd>
-                </div>
-              </dl>
-              <p class="awards__text">Julian's approach is anthropological. He spends months with foragers in the Pyrenees and oyster divers in the Hebrides, sourcing ingredients that possess a ‘ghost flavor’, an ethereal quality that disappears if over-manipulated.</p>
-            </section>
-          </div>
-        </section>
-
-        <section class="feature" aria-labelledby="pulse-title">
-          <picture class="feature__media">
-            <source type="image/avif" srcset="assets/img/micro-seasonal-vegetables-480.avif 480w, assets/img/micro-seasonal-vegetables-960.avif 960w" sizes="(min-width: 78rem) 25rem, (min-width: 48rem) 31vw, 100vw">
-            <img src="assets/img/micro-seasonal-vegetables-480.webp" srcset="assets/img/micro-seasonal-vegetables-480.webp 480w, assets/img/micro-seasonal-vegetables-960.webp 960w" sizes="(min-width: 78rem) 25rem, (min-width: 48rem) 31vw, 100vw" width="480" height="576" loading="lazy" alt="Freshly picked radishes and their leaves on a marble table.">
+      <section class="split split--wide-start container">
+        <figure class="profile">
+          <picture>
+            <source type="image/avif" srcset="assets/img/chef-julian-vane-640.avif 640w, assets/img/chef-julian-vane-1280.avif 1280w" sizes="(min-width: 78rem) 45rem, (min-width: 48rem) 56vw, 100vw">
+            <img class="profile__photo" src="assets/img/chef-julian-vane-640.webp" srcset="assets/img/chef-julian-vane-640.webp 640w, assets/img/chef-julian-vane-1280.webp 1280w" sizes="(min-width: 78rem) 45rem, (min-width: 48rem) 56vw, 100vw" width="640" height="800" fetchpriority="high" alt="Julian Vane in a white chef's jacket, standing in a dark kitchen.">
           </picture>
-          <div class="feature__panel">
-            <div class="feature__inner">
-              <div class="feature__body">
-                <h2 class="feature__title" id="pulse-title">The Micro-Seasonal Pulse</h2>
-                <p class="feature__text">Our menu changes not by month, but by day. We follow the ‘Pulse’, a concept Julian developed where dishes evolve as the moisture content of the soil or the temperature of the coastal breeze fluctuates.</p>
-                <a class="button button--link" href="journal.html">Read the journal</a>
-              </div>
-              <picture class="feature__figure">
-                <source type="image/avif" srcset="assets/img/micro-seasonal-plating-420.avif 420w, assets/img/micro-seasonal-plating-840.avif 840w" sizes="(min-width: 78rem) 24rem, (min-width: 48rem) 30vw, 100vw">
-                <img src="assets/img/micro-seasonal-plating-420.webp" srcset="assets/img/micro-seasonal-plating-420.webp 420w, assets/img/micro-seasonal-plating-840.webp 840w" sizes="(min-width: 78rem) 24rem, (min-width: 48rem) 30vw, 100vw" width="420" height="360" loading="lazy" alt="A chef places the final garnish on a plate with tweezers.">
-              </picture>
-            </div>
-          </div>
-        </section>
-      </div>
+          <figcaption class="profile__card">
+            <p class="eyebrow">The Visionary</p>
+            <h2 class="profile__name">Julian Vane</h2>
+            <p class="profile__text">Three Michelin Stars. A decade of silence. Julian's return to the culinary world marks a shift from complexity to clarity.</p>
+          </figcaption>
+        </figure>
 
-      <section class="section section--loose container" id="reserve" aria-labelledby="reserve-title">
-        <div class="center stack">
-          <h2 class="text-2xl" id="reserve-title">Witness the Eclipse</h2>
-          <p class="text-muted">Seating is limited to twelve guests per evening to ensure the integrity of the dialogue between Julian and the diners.</p>
-          <p><a class="button" href="mailto:reservations@leclipse.example?subject=Table%20reservation">Reserve a table</a></p>
+        <div class="stack">
+          <figure class="quote quote--card">
+            <blockquote class="quote__text">
+              <p>“Luxury is not the addition of elements, but the removal of noise until only the soul remains.”</p>
+            </blockquote>
+            <figcaption class="quote__caption">Julian Vane</figcaption>
+          </figure>
+
+          <section class="awards">
+            <h3 class="eyebrow eyebrow--muted">Achievements</h3>
+            <dl class="awards__list">
+              <div class="awards__item">
+                <dt>Michelin Distinction</dt>
+                <dd class="awards__value"><span aria-hidden="true">★★★</span><span class="visually-hidden">3 stars</span></dd>
+              </div>
+              <div class="awards__item">
+                <dt>S.Pellegrino Global Top 50</dt>
+                <dd class="awards__value"><abbr title="Number">No.</abbr> 12</dd>
+              </div>
+              <div class="awards__item">
+                <dt>Sustainable Gastronomy Award</dt>
+                <dd class="awards__value">2023</dd>
+              </div>
+            </dl>
+            <p class="awards__text">Julian's approach is anthropological. He spends months with foragers in the Pyrenees and oyster divers in the Hebrides, sourcing ingredients that possess a ‘ghost flavor’, an ethereal quality that disappears if over-manipulated.</p>
+          </section>
         </div>
+      </section>
+
+      <section class="feature container">
+        <picture>
+          <source type="image/avif" srcset="assets/img/micro-seasonal-vegetables-480.avif 480w, assets/img/micro-seasonal-vegetables-960.avif 960w" sizes="(min-width: 78rem) 25rem, (min-width: 48rem) 31vw, 100vw">
+          <img class="feature__photo" src="assets/img/micro-seasonal-vegetables-480.webp" srcset="assets/img/micro-seasonal-vegetables-480.webp 480w, assets/img/micro-seasonal-vegetables-960.webp 960w" sizes="(min-width: 78rem) 25rem, (min-width: 48rem) 31vw, 100vw" width="480" height="576" loading="lazy" alt="Freshly picked radishes and their leaves on a marble table.">
+        </picture>
+        <div class="feature__panel">
+          <div class="feature__content">
+            <div class="feature__body">
+              <h2 class="feature__title">The Micro-Seasonal Pulse</h2>
+              <p>Our menu changes not by month, but by day. We follow the ‘Pulse’, a concept Julian developed where dishes evolve as the moisture content of the soil or the temperature of the coastal breeze fluctuates.</p>
+              <a class="button button--link" href="journal.html">Read the journal</a>
+            </div>
+            <picture>
+              <source type="image/avif" srcset="assets/img/micro-seasonal-plating-420.avif 420w, assets/img/micro-seasonal-plating-840.avif 840w" sizes="(min-width: 78rem) 24rem, (min-width: 48rem) 30vw, 100vw">
+              <img class="feature__photo feature__photo--wide" src="assets/img/micro-seasonal-plating-420.webp" srcset="assets/img/micro-seasonal-plating-420.webp 420w, assets/img/micro-seasonal-plating-840.webp 840w" sizes="(min-width: 78rem) 24rem, (min-width: 48rem) 30vw, 100vw" width="420" height="360" loading="lazy" alt="A chef places the final garnish on a plate with tweezers.">
+            </picture>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta container" id="reserve">
+        <h2 class="cta__title">Witness the Eclipse</h2>
+        <p class="cta__text">Seating is limited to twelve guests per evening to ensure the integrity of the dialogue between Julian and the diners.</p>
+        <a class="button" href="mailto:reservations@leclipse.example?subject=Table%20reservation">Reserve a table <span class="visually-hidden">(by email)</span></a>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="container">
-        <div class="site-footer__inner">
-          <div>
-            <p class="site-footer__brand">L'Eclipse</p>
-            <p class="site-footer__copyright">© 2026 L'Eclipse. All rights reserved.</p>
-          </div>
-          <!-- Privacy, Terms et Press n'ont pas encore de page : du texte,
-               pas des liens, pour ne promettre aucune destination (WCAG 2.4.4).
-               Remplacer par <a class="site-footer__link" href="…"> le jour où
-               les pages existent. -->
-          <ul class="site-footer__links">
-            <li class="site-footer__item">Privacy</li>
-            <li class="site-footer__item">Terms</li>
-            <li class="site-footer__item">Press</li>
-            <li><a class="site-footer__link" href="mailto:contact@leclipse.example">Contact</a></li>
-          </ul>
-          <div class="site-footer__end">
-            <ul class="site-footer__links">
-              <li><a class="site-footer__link" href="https://www.instagram.com/">Instagram</a></li>
-              <li><a class="site-footer__link" href="https://twitter.com/">Twitter</a></li>
-            </ul>
-            <a class="button button--raised" href="#reserve">Reserve</a>
-          </div>
-        </div>
-        <p class="site-footer__credit">Design: <a href="https://www.figma.com/community">“Restaurant Website Template (L'Eclipse)”</a> by Bhavesh Bhakta, Figma Community, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Integrated with the Penumbra framework.</p>
-      </div>
+    <footer class="site-footer container">
+      <p class="site-footer__brand">L'Eclipse</p>
+      <small class="site-footer__copyright">© 2026 L'Eclipse. All rights reserved.</small>
+      <!-- Privacy, Terms et Press n'ont pas encore de page : du texte, pas
+           des liens, pour ne promettre aucune destination (WCAG 2.4.4). -->
+      <ul class="site-footer__links site-footer__links--legal">
+        <li>Privacy</li>
+        <li>Terms</li>
+        <li>Press</li>
+        <li><a href="mailto:contact@leclipse.example">Contact <span class="visually-hidden">(by email)</span></a></li>
+      </ul>
+      <ul class="site-footer__links site-footer__links--social">
+        <li><a href="https://www.instagram.com/">Instagram</a></li>
+        <li><a href="https://twitter.com/">Twitter</a></li>
+      </ul>
+      <a class="button button--raised site-footer__reserve" href="#reserve">Reserve</a>
+      <p class="site-footer__credit">Design: <a href="https://www.figma.com/community/file/1643638758686893585/restaurant-website-template">“Restaurant Website Template (L'Eclipse)”</a> by Bhavesh Bhakta, Figma Community, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Integrated with the Penumbra framework.</p>
     </footer>
   </body>
 </html>

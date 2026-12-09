@@ -64,13 +64,13 @@
   }
 
   h1 {
-    font-size: var(--font-size-3xl);
+    font-size: var(--font-size-xl);
     font-weight: 800;
     letter-spacing: -0.01em;
   }
 
   h2 {
-    font-size: var(--font-size-xl);
+    font-size: var(--font-size-l);
   }
 
   p {
@@ -84,10 +84,10 @@
   // Extraits de code du guide de style : ils passent à la ligne
   // plutôt que de créer une zone à défilement horizontal.
   pre {
-    padding: var(--space-s);
+    padding: var(--space-m);
     border: var(--size-border) solid var(--color-border);
     background: var(--color-surface-muted);
-    font-size: var(--font-size-s);
+    font-size: var(--font-size-m);
     line-height: 1.5;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
@@ -103,14 +103,15 @@
 
   th,
   td {
-    padding: var(--space-2xs) var(--space-s) var(--space-2xs) 0;
+    padding: var(--space-xs) var(--space-m) var(--space-xs) 0;
     border-block-end: var(--size-border) solid var(--color-border);
     text-align: start;
     vertical-align: top;
   }
 
-  // Focus toujours visible au clavier, sur tout élément focalisable.
-  // :focus-visible ne s'affiche pas au clic de souris.
+  // Focus toujours visible au clavier, sur tout élément focalisable :
+  // une seule règle pour tout le site. :focus-visible ne s'affiche
+  // pas au clic de souris.
   :focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 3px;

@@ -8,10 +8,10 @@
     @include caps;
 
     position: absolute;
-    inset-block-start: var(--space-2xs);
-    inset-inline-start: var(--space-2xs);
+    inset-block-start: var(--space-xs);
+    inset-inline-start: var(--space-xs);
     z-index: 10;
-    padding: var(--space-xs) var(--space-m);
+    padding: var(--space-s) var(--space-l);
     background: var(--color-primary);
     color: var(--color-primary-contrast);
     text-decoration: none;
