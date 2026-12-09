@@ -5,7 +5,7 @@ Projet du module Langages HTML & CSS avancés (ESGI, 3AW).
 
 - **Site en ligne** : https://compte.github.io/depot/
 - **Guide de style** : https://compte.github.io/depot/style-guide.html
-- **Maquette** : [« Titre »](lien Figma Community) par Auteur, sous licence CC BY 4.0
+- **Maquette** : https://www.figma.com/community/file/1643638758686893585/restaurant-website-template par Bhavesh Bhakta, sous licence CC BY 4.0
 
 ## Membres et rôles
 

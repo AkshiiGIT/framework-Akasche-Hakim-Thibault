@@ -1,55 +1,55 @@
 // Design tokens : la seule source des valeurs du framework.
-// Valeurs relevées sur la maquette « Restaurant Website Template
-// (L'Eclipse) » de Bhavesh Bhakta. Contrastes vérifiés (WCAG AA).
-
-// Couleurs : toutes en oklch(luminosité chroma teinte)
+// Valeurs relevées dans la maquette Figma
+// (pages Chef & Philosophy, Menu et Journal).
 $colors: (
-  // Doré des boutons « Reserve » et des surtitres (#725B26).
-  // Texte blanc dessus : 6,5:1 ; sur le fond de page : 6,2:1.
-  "primary": oklch(48.3% 0.077 86deg),
-  "primary-hover": oklch(40% 0.07 86deg),
-  "primary-contrast": oklch(100% 0 0deg),
-  // Doré clair (#BFA163) : jamais de texte blanc dessus (2,5:1).
-  "primary-light": oklch(72.2% 0.088 84deg),
-  // Surfaces, de la plus claire à la plus soutenue
-  "surface": oklch(98.3% 0.001 17deg),
-  "surface-raised": oklch(100% 0 0deg),
-  "surface-muted": oklch(96.5% 0.001 17deg),
-  "surface-strong": oklch(91.4% 0.001 17deg),
-  // Voile dépoli posé sur une photo (carte du chef) : à 92 %, le gris
-  // secondaire garde 4,8:1 même sur une photo noire.
-  "surface-glass": oklch(100% 0 0deg / 92%),
-  // Texte : 16,6:1 et 5,5:1 sur le fond de page.
-  // Le gris secondaire ne va pas sur surface-strong (4,4:1).
-  "text": oklch(21.8% 0 0deg),
-  "text-muted": oklch(51% 0 0deg),
-  "border": oklch(90% 0.002 17deg),
-  "shadow": oklch(21.8% 0 0deg / 12%),
+  "primary": oklch(48.5% 0.088 83deg), // #775A19 or
+  "primary-contrast": oklch(100% 0 0deg), // #FFFFFF
+  "text": oklch(22.5% 0.002 197deg), // #1B1C1C
+  "text-muted": oklch(48.3% 0.001 0deg), // #5F5E5E
+  "surface": oklch(98.3% 0.001 0deg), // #FAF9F9 fond de page
+  "surface-alt": oklch(96.5% 0.001 0deg), // #F4F3F3 sections alternées
+  "border": oklch(57% 0.025 81deg / 20%), // #7F7667 à 20 %
+
+  // Ajouts (page Chef & Philosophy). Contrastes vérifiés :
+  // or et gris secondaire ≥ 5:1 sur toutes les surfaces ci-dessous.
+  "primary-hover": oklch(40% 0.08 83deg), // or foncé au survol
+  "surface-raised": oklch(100% 0 0deg), // #FFFFFF cartes blanches
+  "surface-strong": oklch(91.4% 0.001 0deg), // #E3E2E2 bloc Micro-Seasonal
+  "surface-glass": oklch(100% 0 0deg / 92%), // voile sur photo (5,4:1 au pire)
+  "shadow": oklch(22.5% 0.002 197deg / 12%),
 );
 
 $spaces: (
-  "3xs": 0.25rem,
-  "2xs": 0.5rem,
-  "xs": 0.75rem,
-  "s": 1rem,
-  "m": 1.5rem,
-  "l": 2rem,
-  "xl": 3rem,
-  "2xl": clamp(3rem, 2rem + 4vw, 6rem),
-  "3xl": clamp(4rem, 2.5rem + 6vw, 8rem),
+  "2xs": 0.25rem, // 4px
+  "xs": 0.5rem, // 8px
+  "s": 0.75rem, // 12px
+  "m": 1rem, // 16px
+  "l": 1.5rem, // 24px
+  "xl": 2rem, // 32px
+  "2xl": 5rem, // 80px
 );
 
-// Tailles fluides : minimum, valeur préférée, maximum.
-// Rien sous 0,75rem (12 px) : seuil de lisibilité de Lighthouse.
+// Tailles fluides : minimum, valeur préférée, maximum
+// (de 360px à 1280px de large)
 $font-sizes: (
-  "xs": 0.75rem,
-  "s": clamp(0.875rem, 0.82rem + 0.2vw, 1rem),
-  "m": clamp(1rem, 0.95rem + 0.25vw, 1.1875rem),
-  "l": clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem),
-  "xl": clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem),
-  "2xl": clamp(2.25rem, 1.2rem + 3.6vw, 4.5rem),
-  "3xl": clamp(2.5rem, 1rem + 7.8vw, 8rem),
+  "s": 0.75rem, // 12px libellés en capitales
+  "m": 1rem, // 16px paragraphe
+  "l": clamp(2.5rem, 1.913rem + 2.609vw, 4rem), // 64px h2
+  "xl": clamp(3rem, 1.239rem + 7.826vw, 7.5rem), // 120px h1
+
+  // Ajouts : titres intermédiaires (cartes, citation, blocs).
+  // Écart max/min ≤ 2,5 : le texte double bien au zoom (WCAG 1.4.4).
+  "title-s": 1.5rem, // 24px nom du chef
+  "title-m": clamp(1.5rem, 1.1rem + 1.6vw, 2rem), // 32px citation
 );
+
+$radius: (
+  "s": 0,
+  "m": 0,
+  "l": 0.75rem, // 12px
+);
+
+// Ajouts (page Chef & Philosophy)
 
 $font-families: (
   "serif": "\"Playfair Display\", Georgia, serif",
@@ -62,17 +62,12 @@ $trackings: (
   "wider": 0.25em,
 );
 
-$radius: (
-  "s": 0.125rem,
-  "m": 0.25rem,
-);
-
-// Largeurs de référence
 $sizes: (
-  "container": 78rem,
-  "measure": 36rem,
+  "container": 70rem, // 1120px de contenu sur la maquette de 1280px
+  "measure": 36rem, // longueur de ligne confortable
   "measure-wide": 48rem,
   "border": 1px,
+  "target": 1.5rem, // 24px, taille minimale d'une cible (WCAG 2.5.8)
 );
 
 $shadows: (
