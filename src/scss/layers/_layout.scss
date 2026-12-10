@@ -1,18 +1,58 @@
+@use "../abstracts" as *;
+
+// Primitives de mise en page : elles placent les blocs,
+// sans rien décider de leur apparence.
 @layer layout {
+  // Centre le contenu avec des marges intérieures calculées : la classe
+  // se pose directement sur <header>, <section> ou <footer>, dont le fond
+  // reste pleine largeur, sans <div> supplémentaire.
   .container {
-    inline-size: min(100% - 2 * var(--space-m), 72rem);
-    margin-inline: auto;
+    padding-inline: max(var(--space-m), (100% - var(--size-container)) / 2);
   }
 
+  // Empile ses enfants avec un écart régulier
   .stack {
     display: flex;
     flex-direction: column;
     gap: var(--space-m);
+
+    &--tight {
+      gap: var(--space-xs);
+    }
+
+    &--loose {
+      gap: var(--space-xl);
+    }
   }
 
+  // Grille de colonnes qui se replient seules
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
     gap: var(--space-l);
+  }
+
+  // Deux colonnes à partir du point de rupture md, une seule en dessous.
+  // --wide-start : la colonne de gauche est plus large (≈ 7/12).
+  .split {
+    display: grid;
+    gap: var(--space-l);
+
+    @include from("md") {
+      grid-template-columns: 1fr 1fr;
+
+      &--wide-start {
+        grid-template-columns: 1.4fr 1fr;
+      }
+    }
+  }
+
+  // Espacement vertical des grandes sections d'une page
+  .section {
+    padding-block: var(--space-2xl);
+
+    &--tight {
+      padding-block: var(--space-xl);
+    }
   }
 }

@@ -1,0 +1,48 @@
+@use "../abstracts" as *;
+
+// Liste de distinctions : une carte blanche avec un titre, une liste
+// de définitions (<dl>) nom / valeur, puis un texte libre.
+// <section class="awards">
+//   <h3 class="eyebrow eyebrow--muted">Achievements</h3>
+//   <dl class="awards__list">
+//     <div class="awards__item"><dt>…</dt><dd class="awards__value">…</dd></div>
+//   </dl>
+//   <p class="awards__text">…</p>
+// </section>
+@layer components {
+  .awards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+    padding: var(--space-xl);
+    border: var(--size-border) solid var(--color-border);
+    background: var(--color-surface-raised);
+
+    // HTML autorise une <div> autour de chaque couple <dt>/<dd> :
+    // c'est elle qui porte la ligne et son filet.
+    &__item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-xs) var(--space-m);
+      padding-block: var(--space-m);
+      border-block-end: var(--size-border) solid var(--color-border);
+    }
+
+    &__value {
+      @include caps;
+
+      color: var(--color-primary);
+
+      // « No. » est une abréviation : pas de pointillés sous le texte
+      abbr {
+        text-decoration: none;
+      }
+    }
+
+    &__text {
+      color: var(--color-text-muted);
+    }
+  }
+}

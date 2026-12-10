@@ -1,7 +1,44 @@
-// Anneau de focus commun à tous les éléments interactifs
+@use "sass:map";
+
+// Points de rupture : les custom properties ne marchent pas
+// dans une @media, d'où une map Sass.
+$breakpoints: (
+  "md": 48rem,
+  "lg": 64rem,
+);
+
+// @include from("md") { … } → @media (width >= 48rem) { … }
+@mixin from($name) {
+  $width: map.get($breakpoints, $name);
+
+  @media (width >= #{$width}) {
+    @content;
+  }
+}
+
+// @include until("md") { … } → @media (width < 48rem) { … }
+@mixin until($name) {
+  $width: map.get($breakpoints, $name);
+
+  @media (width < #{$width}) {
+    @content;
+  }
+}
+
+// Anneau de focus (déjà appliqué partout par la couche base)
 @mixin focus-ring {
   &:focus-visible {
-    outline: 3px solid var(--color-primary);
+    outline: 2px solid var(--color-primary);
     outline-offset: 3px;
   }
+}
+
+// Capitales espacées : surtitres, navigation, boutons
+@mixin caps {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-s);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wider);
+  line-height: 1.4;
+  text-transform: uppercase;
 }

@@ -3,29 +3,429 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Guide de style – Mon framework</title>
-    <meta name="description" content="Documentation des tokens et des composants du framework.">
+    <title>Guide de style – Penumbra</title>
+    <meta name="description" content="Documentation des tokens et des composants du framework Penumbra : exemples, code, variantes et règles d'accessibilité.">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/main.css">
     <script type="module" src="js/main.js"></script>
   </head>
   <body>
-    <a class="visually-hidden" href="#content">Aller au contenu</a>
-    <header class="container">
+    <a class="skip-link" href="#content">Aller au contenu</a>
+    <header class="container section--tight">
       <nav aria-label="Navigation principale">
-        <a href="index.html">Accueil</a>
+        <a href="index.html" lang="en">Chef &amp; Philosophy</a>
         <a href="style-guide.html" aria-current="page">Guide de style</a>
       </nav>
     </header>
-    <main id="content" class="container stack">
-      <h1>Guide de style</h1>
+    <main id="content" class="container stack stack--loose section--tight">
+      <div class="stack">
+        <h1>Guide de style</h1>
+        <p>Penumbra, le framework CSS du site L'Eclipse. Chaque composant est montré, puis son code à copier, ses variantes et ses règles d'accessibilité.</p>
+      </div>
 
-      <section class="stack" aria-labelledby="buttons-title">
-        <h2 id="buttons-title">Bouton</h2>
-        <p>Classe <code>.button</code>, variante <code>.button--ghost</code>.</p>
-        <p>
-          <button class="button" type="button">Action principale</button>
-          <button class="button button--ghost" type="button">Action secondaire</button>
-        </p>
+      <section class="stack" aria-labelledby="sg-tokens">
+        <h2 id="sg-tokens">Design tokens</h2>
+        <p>Définis en maps Sass dans <code>abstracts/_tokens.scss</code>, exposés en custom properties par la couche <code>tokens</code>. Valeurs relevées dans l'inspecteur Figma (cadre de 1280 px), couleurs écrites en <code>oklch()</code>, contrastes vérifiés au niveau AA.</p>
+        <h3>Code HTML</h3>
+        <pre><code>:root {
+  --color-primary: oklch(48.5% 0.088 83deg);   /* #775A19, boutons, surtitres */
+  --color-surface: oklch(98.3% 0.001 0deg);    /* #FAF9F9, fond des pages */
+  --color-text: oklch(22.5% 0.002 197deg);     /* #1B1C1C */
+  --color-text-muted: oklch(48.3% 0.001 0deg); /* #5F5E5E */
+  --space-m: 1rem;                             /* échelle 2xs (4px) → 2xl (80px) */
+  --font-size-xl: clamp(3rem, 1.239rem + 7.826vw, 7.5rem); /* h1, 120px */
+  --font-serif: &quot;Playfair Display&quot;, Georgia, serif;
+  --font-sans: &quot;Inter&quot;, system-ui, sans-serif;
+}</code></pre>
+        <h3>Variantes</h3>
+        <ul>
+          <li>Couleurs : <code>primary</code>, <code>primary-hover</code>, <code>primary-contrast</code>, <code>surface</code>, <code>surface-alt</code>, <code>surface-raised</code>, <code>surface-strong</code>, <code>surface-glass</code>, <code>text</code>, <code>text-muted</code>, <code>border</code>.</li>
+          <li>Espacements : <code>2xs</code> (4px), <code>xs</code> (8px), <code>s</code> (12px), <code>m</code> (16px), <code>l</code> (24px), <code>xl</code> (32px), <code>2xl</code> (80px).</li>
+          <li>Tailles de texte : <code>s</code> (12px, capitales), <code>m</code> (16px), <code>title-s</code> (24px), <code>title-m</code> (jusqu'à 32px), <code>l</code> (h2, jusqu'à 64px), <code>xl</code> (h1, jusqu'à 120px), fluides avec <code>clamp()</code>.</li>
+          <li>Pour le zoom (WCAG 1.4.4), aucune taille fluide ne varie de plus de 2,5 fois entre son minimum et son maximum : le texte peut toujours doubler.</li>
+          <li>Points de rupture (map Sass, mixins <code>from()</code> et <code>until()</code>) : <code>md</code> 48rem, <code>lg</code> 64rem.</li>
+        </ul>
+        <h3>Accessibilité</h3>
+        <ul>
+          <li>Texte principal sur le fond : 16,3:1 ; texte secondaire : 6,2:1 ; doré sur le fond : 6,1:1 ; blanc sur le doré : 6,4:1.</li>
+          <li>Sur la surface la plus foncée (<code>surface-strong</code>), doré et gris secondaire gardent 5:1.</li>
+        </ul>
+      </section>
+
+      <section class="stack" aria-labelledby="sg-button">
+        <h2 id="sg-button">Bouton</h2>
+        <p>Classe <code>.button</code>, sur un <code>&lt;button&gt;</code> pour une action ou sur un <code>&lt;a&gt;</code> pour une navigation.</p>
+        <div class="stack" lang="en">
+          <p>
+            <a class="button" href="#sg-button">Reserve a table</a>
+            <a class="button button--ghost" href="#sg-button">Download PDF menu</a>
+            <a class="button button--raised" href="#sg-button">Reserve</a>
+            <a class="button button--link" href="#sg-button">Read the journal</a>
+          </p>
+        </div>
+        <h3>Code HTML</h3>
+        <pre><code>&lt;a class=&quot;button&quot; href=&quot;#reserve&quot;&gt;Reserve a table&lt;/a&gt;
+&lt;a class=&quot;button button--ghost&quot; href=&quot;menu.pdf&quot;&gt;Download PDF menu&lt;/a&gt;
+&lt;a class=&quot;button button--raised&quot; href=&quot;#reserve&quot;&gt;Reserve&lt;/a&gt;
+&lt;a class=&quot;button button--link&quot; href=&quot;journal.html&quot;&gt;Read the journal&lt;/a&gt;</code></pre>
+        <h3>Variantes</h3>
+        <ul>
+          <li><code>.button</code> : fond doré, texte blanc.</li>
+          <li><code>.button--ghost</code> : contour doré, fond transparent.</li>
+          <li><code>.button--raised</code> : fond blanc et ombre, pour le pied de page.</li>
+          <li><code>.button--link</code> : lien en capitales souligné d'un filet doré.</li>
+        </ul>
+        <h3>Accessibilité</h3>
+        <ul>
+          <li>Contraste du texte : 6,4:1 (blanc sur doré), 17:1 (variantes claires).</li>
+          <li>Focus visible : contour doré de 2 px décalé de 3 px, défini une seule fois pour tout le site dans la couche <code>base</code>.</li>
+          <li>Hauteur minimale de 24 px (WCAG 2.5.8), y compris la variante <code>--link</code>.</li>
+          <li>Transitions coupées si l'utilisateur demande des mouvements réduits.</li>
+        </ul>
+      </section>
+
+      <section class="stack" aria-labelledby="sg-skip">
+        <h2 id="sg-skip">Lien d'évitement</h2>
+        <p>Classe <code>.skip-link</code>, premier élément du <code>&lt;body&gt;</code>. Hors de l'écran, il apparaît dès qu'on y arrive avec Tab : essayez sur cette page.</p>
+        <h3>Code HTML</h3>
+        <pre><code>&lt;body&gt;
+  &lt;a class=&quot;skip-link&quot; href=&quot;#content&quot;&gt;Skip to content&lt;/a&gt;
+  …
+  &lt;main id=&quot;content&quot;&gt;…&lt;/main&gt;</code></pre>
+        <h3>Accessibilité</h3>
+        <ul>
+          <li>Visible au focus (WCAG 2.4.1 et 2.4.7) : la classe <code>.visually-hidden</code> du modèle le laissait invisible.</li>
+          <li>Sa cible est l'<code>id</code> de <code>&lt;main&gt;</code>.</li>
+        </ul>
+      </section>
+
+      <section class="stack" aria-labelledby="sg-eyebrow">
+        <h2 id="sg-eyebrow">Surtitre</h2>
+        <p>Classe <code>.eyebrow</code> : capitales espacées dorées, placées avant un titre.</p>
+        <div class="stack" lang="en">
+          <p class="eyebrow">Philosophy 01</p>
+          <p class="eyebrow eyebrow--muted">Achievements</p>
+        </div>
+        <h3>Code HTML</h3>
+        <pre><code>          &lt;p class=&quot;eyebrow&quot;&gt;Philosophy 01&lt;/p&gt;
+          &lt;p class=&quot;eyebrow eyebrow--muted&quot;&gt;Achievements&lt;/p&gt;</code></pre>
+        <h3>Variantes</h3>
+        <ul>
+          <li><code>.eyebrow--muted</code> : en couleur de texte.</li>
+        </ul>
+        <h3>Accessibilité</h3>
+        <ul>
+          <li>Un surtitre est un paragraphe, pas un titre : il ne casse pas le plan des titres.</li>
+          <li>Il peut aussi s'appliquer à un vrai titre (<code>&lt;h3 class="eyebrow"&gt;</code>) quand le texte <em>est</em> le titre d'une section, comme « Achievements ».</li>
+          <li>Taille minimale 0,75rem (12 px) ; doré sur fond clair : 6,2:1.</li>
+        </ul>
+      </section>
+
+      <section class="stack" aria-labelledby="sg-nav">
+        <h2 id="sg-nav">En-tête et navigation</h2>
+        <p>Bloc <code>.site-header</code> et navigation <code>.nav</code>, pilotée par le Web Component <code>&lt;fw-nav&gt;</code> (<code>js/components/fw-nav.js</code>). Réduisez la fenêtre sous 48rem pour voir le menu mobile.</p>
+        <div class="stack" lang="en">
+          <header class="site-header container">
+            <a class="site-header__brand" href="index.html">L'Eclipse</a>
+            <nav class="nav" aria-label="Example">
+              <fw-nav>
+                <button class="nav__toggle" type="button" aria-controls="demo-nav-list" aria-expanded="false">
+                  <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <span class="visually-hidden">Navigation</span>
+                </button>
+                <ul class="nav__list" id="demo-nav-list">
+                  <li><a class="nav__link" href="menu.html">Menu</a></li>
+                  <li><a class="nav__link" href="index.html" aria-current="page">Philosophy</a></li>
+                  <li class="nav__item">Gallery</li>
+                  <li><a class="nav__link" href="journal.html">Journal</a></li>
+                </ul>
+              </fw-nav>
+            </nav>
+            <a class="site-header__action" href="index.html#reserve">Reserve</a>
+          </header>
+        </div>
+        <h3>Code HTML</h3>
+        <pre><code>&lt;header class=&quot;site-header container&quot;&gt;
+  &lt;a class=&quot;site-header__brand&quot; href=&quot;index.html&quot;&gt;L&#x27;Eclipse&lt;/a&gt;
+  &lt;nav class=&quot;nav&quot; aria-label=&quot;Main&quot;&gt;
+    &lt;fw-nav&gt;
+      &lt;button class=&quot;nav__toggle&quot; type=&quot;button&quot; aria-controls=&quot;nav-list&quot; aria-expanded=&quot;false&quot;&gt;
+        &lt;svg aria-hidden=&quot;true&quot; focusable=&quot;false&quot; viewBox=&quot;0 0 24 24&quot; width=&quot;24&quot; height=&quot;24&quot;&gt;&lt;path d=&quot;M3 6h18M3 12h18M3 18h18&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot;/&gt;&lt;/svg&gt;
+        &lt;span class=&quot;visually-hidden&quot;&gt;Navigation&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;ul class=&quot;nav__list&quot; id=&quot;nav-list&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;nav__link&quot; href=&quot;menu.html&quot;&gt;Menu&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;nav__link&quot; href=&quot;index.html&quot; aria-current=&quot;page&quot;&gt;Philosophy&lt;/a&gt;&lt;/li&gt;
+        &lt;li class=&quot;nav__item&quot;&gt;Gallery&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;nav__link&quot; href=&quot;journal.html&quot;&gt;Journal&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/fw-nav&gt;
+  &lt;/nav&gt;
+  &lt;a class=&quot;site-header__action&quot; href=&quot;index.html#reserve&quot;&gt;Reserve&lt;/a&gt;
+&lt;/header&gt;</code></pre>
+        <h3>Variantes</h3>
+        <ul>
+          <li>Sous 48rem : bouton icône, liste repliée sous l'en-tête.</li>
+          <li>À partir de 48rem : grille à trois colonnes, liste toujours visible, bouton masqué.</li>
+        </ul>
+        <h3>Accessibilité</h3>
+        <ul>
+          <li><code>&lt;nav aria-label="Main"&gt;</code> : repère de navigation nommé (le mot « navigation » n'est pas répété dans le nom).</li>
+          <li>Le bouton a un nom accessible (« Navigation », texte masqué visuellement), annonce son état avec <code>aria-expanded</code> et désigne la liste avec <code>aria-controls</code>.</li>
+          <li>Le CSS lit <code>aria-expanded</code> pour afficher la liste : l'état annoncé et l'état visible ne peuvent pas diverger.</li>
+          <li>Échap ferme le menu et rend le focus au bouton ; le menu se ferme quand le focus le quitte.</li>
+          <li>Sans JavaScript, la media query <code>(scripting: none)</code> masque le bouton et affiche la liste. Avec JavaScript, le bouton est là dès le premier affichage : aucun décalage de mise en page au chargement.</li>
+          <li><code>aria-current="page"</code> sur le lien de la page en cours.</li>
+          <li>Une entrée sans page (ici « Gallery ») est un <code>&lt;li class="nav__item"&gt;</code> en texte : pas de lien mort.</li>
+          <li>Pas de propriété <code>order</code> : l'ordre visuel suit l'ordre de tabulation (WCAG 2.4.3).</li>
+        </ul>
+      </section>
+
+      <section class="stack" aria-labelledby="sg-intro">
+        <h2 id="sg-intro">Ouverture de page</h2>
+        <p>Bloc <code>.intro</code> : surtitre, grand titre avec un mot en italique sur sa propre ligne, chapeau et filet décoratif (pseudo-élément).</p>
+        <div class="stack" lang="en">
+          <div class="intro">
+            <p class="eyebrow intro__eyebrow">Philosophy 01</p>
+            <h3 class="intro__title">Sourcing the <span class="intro__accent">Invisible</span></h3>
+            <p class="intro__lead">At L'Eclipse, we do not merely cook. We curate silence, light, and the raw essence of ingredients that others overlook.</p>
+          </div>
+        </div>
+        <h3>Code HTML</h3>
+        <pre><code>&lt;header class=&quot;intro container section&quot;&gt;
+  &lt;p class=&quot;eyebrow intro__eyebrow&quot;&gt;Philosophy 01&lt;/p&gt;
+  &lt;h1 class=&quot;intro__title&quot;&gt;Sourcing the &lt;span class=&quot;intro__accent&quot;&gt;Invisible&lt;/span&gt;&lt;/h1&gt;
+  &lt;p class=&quot;intro__lead&quot;&gt;…&lt;/p&gt;
+&lt;/header&gt;</code></pre>
+        <h3>Accessibilité</h3>
+        <ul>
+          <li>Sur une page, le titre est le <code>h1</code> unique ; la taille vient de <code>.intro__title</code>, pas de la balise (ici un <code>h3</code> pour ne pas créer un second <code>h1</code> dans ce guide).</li>
+          <li>L'italique passe par un <code>&lt;span&gt;</code> : un <code>&lt;em&gt;</code> ajouterait une insistance que la maquette ne demande pas.</li>
+          <li>Le filet est un pseudo-élément sans contenu : rien n'est annoncé.</li>
+        </ul>
+      </section>
+
+      <section class="stack" aria-labelledby="sg-profile">
+        <h2 id="sg-profile">Portrait</h2>
+        <p>Bloc <code>.profile</code> sur un <code>&lt;figure&gt;</code> : la photo, et sa légende (<code>&lt;figcaption&gt;</code>) présentée en carte qui la chevauche. <strong>Container query</strong> : la carte ne chevauche la photo que si le composant dépasse 30rem, où qu'il soit placé.</p>
+        <div class="stack" lang="en">
+          <figure class="profile">
+            <picture>
+              <source type="image/avif" srcset="assets/img/chef-julian-vane-640.avif 640w, assets/img/chef-julian-vane-1280.avif 1280w" sizes="(min-width: 48rem) 40rem, 100vw">
+              <img class="profile__photo" src="assets/img/chef-julian-vane-640.webp" srcset="assets/img/chef-julian-vane-640.webp 640w, assets/img/chef-julian-vane-1280.webp 1280w" sizes="(min-width: 48rem) 40rem, 100vw" width="640" height="800" loading="lazy" alt="Julian Vane in a white chef's jacket, standing in a dark kitchen.">
+            </picture>
+            <figcaption class="profile__card">
+              <p class="eyebrow">The Visionary</p>
+              <h3 class="profile__name">Julian Vane</h3>
+              <p class="profile__text">Three Michelin Stars. A decade of silence.</p>
+            </figcaption>
+          </figure>
+        </div>
+        <h3>Code HTML</h3>
+        <pre><code>&lt;figure class=&quot;profile&quot;&gt;
+  &lt;picture&gt;
+    &lt;source type=&quot;image/avif&quot; srcset=&quot;… 640w, … 1280w&quot; sizes=&quot;…&quot;&gt;
+    &lt;img class=&quot;profile__photo&quot; src=&quot;….webp&quot; srcset=&quot;… 640w, … 1280w&quot; sizes=&quot;…&quot; width=&quot;640&quot; height=&quot;800&quot; alt=&quot;Julian Vane in a white chef&#x27;s jacket, standing in a dark kitchen.&quot;&gt;
+  &lt;/picture&gt;
+  &lt;figcaption class=&quot;profile__card&quot;&gt;
+    &lt;p class=&quot;eyebrow&quot;&gt;The Visionary&lt;/p&gt;
+    &lt;h2 class=&quot;profile__name&quot;&gt;Julian Vane&lt;/h2&gt;
+    &lt;p class=&quot;profile__text&quot;&gt;…&lt;/p&gt;
+  &lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+        <h3>Accessibilité</h3>
+        <ul>
+          <li>Le texte alternatif décrit la personne, pas la photo (« image de… » est inutile).</li>
+          <li><code>&lt;figure&gt;</code> et <code>&lt;figcaption&gt;</code> relient la photo et sa légende : pas besoin d'ARIA.</li>
+          <li>La carte posée sur la photo a un voile blanc à 92 % : doré et gris secondaire gardent au moins 5,4:1, même sur une photo noire.</li>
+          <li><code>width</code> et <code>height</code> réservent la place de l'image (pas de décalage de mise en page).</li>
+        </ul>
+      </section>
+
+      <section class="stack" aria-labelledby="sg-quote">
+        <h2 id="sg-quote">Citation</h2>
+        <p>Bloc <code>.quote</code> sur un <code>&lt;figure&gt;</code>, la structure recommandée par HTML pour une citation et sa source.</p>
+        <div class="stack" lang="en">
+          <figure class="quote quote--card">
+            <blockquote class="quote__text">
+              <p>“Luxury is not the addition of elements, but the removal of noise until only the soul remains.”</p>
+            </blockquote>
+            <figcaption class="quote__caption">Julian Vane</figcaption>
+          </figure>
+        </div>
+        <h3>Code HTML</h3>
+        <pre><code>          &lt;figure class=&quot;quote quote--card&quot;&gt;
+            &lt;blockquote class=&quot;quote__text&quot;&gt;
+              &lt;p&gt;“Luxury is not the addition of elements, but the removal of noise until only the soul remains.”&lt;/p&gt;
+            &lt;/blockquote&gt;
+            &lt;figcaption class=&quot;quote__caption&quot;&gt;Julian Vane&lt;/figcaption&gt;
+          &lt;/figure&gt;</code></pre>
+        <h3>Variantes</h3>
+        <ul>
+          <li><code>.quote</code> : sans fond.</li>
+          <li><code>.quote--card</code> : fond gris clair, bordure et marges intérieures.</li>
+        </ul>
+        <h3>Accessibilité</h3>
+        <ul>
+          <li><code>&lt;blockquote&gt;</code> pour la citation, <code>&lt;figcaption&gt;</code> pour son auteur.</li>
+          <li>Le grand guillemet doré et le tiret sont des pseudo-éléments avec un texte alternatif vide (<code>content: "\201D" / ""</code>) : un lecteur d'écran ne les lit pas.</li>
+        </ul>
+      </section>
+
+      <section class="stack" aria-labelledby="sg-awards">
+        <h2 id="sg-awards">Liste de distinctions</h2>
+        <p>Bloc <code>.awards</code> : une carte blanche, une liste de définitions nom / valeur, puis un texte.</p>
+        <div class="stack" lang="en">
+          <section class="awards">
+            <h3 class="eyebrow eyebrow--muted">Achievements</h3>
+            <dl class="awards__list">
+              <div class="awards__item">
+                <dt>Michelin Distinction</dt>
+                <dd class="awards__value"><span aria-hidden="true">★★★</span><span class="visually-hidden">3 stars</span></dd>
+              </div>
+              <div class="awards__item">
+                <dt>S.Pellegrino Global Top 50</dt>
+                <dd class="awards__value"><abbr title="Number">No.</abbr> 12</dd>
+              </div>
+            </dl>
+            <p class="awards__text">Julian's approach is anthropological.</p>
+          </section>
+        </div>
+        <h3>Code HTML</h3>
+        <pre><code>          &lt;section class=&quot;awards&quot;&gt;
+            &lt;h3 class=&quot;eyebrow eyebrow--muted&quot;&gt;Achievements&lt;/h3&gt;
+            &lt;dl class=&quot;awards__list&quot;&gt;
+              &lt;div class=&quot;awards__item&quot;&gt;
+                &lt;dt&gt;Michelin Distinction&lt;/dt&gt;
+                &lt;dd class=&quot;awards__value&quot;&gt;&lt;span aria-hidden=&quot;true&quot;&gt;★★★&lt;/span&gt;&lt;span class=&quot;visually-hidden&quot;&gt;3 stars&lt;/span&gt;&lt;/dd&gt;
+              &lt;/div&gt;
+              &lt;div class=&quot;awards__item&quot;&gt;
+                &lt;dt&gt;S.Pellegrino Global Top 50&lt;/dt&gt;
+                &lt;dd class=&quot;awards__value&quot;&gt;&lt;abbr title=&quot;Number&quot;&gt;No.&lt;/abbr&gt; 12&lt;/dd&gt;
+              &lt;/div&gt;
+            &lt;/dl&gt;
+            &lt;p class=&quot;awards__text&quot;&gt;Julian&#x27;s approach is anthropological.&lt;/p&gt;
+          &lt;/section&gt;</code></pre>
+        <h3>Accessibilité</h3>
+        <ul>
+          <li><code>&lt;dl&gt;</code> : chaque distinction est annoncée comme un terme et sa définition ; les <code>&lt;div&gt;</code> qui regroupent <code>&lt;dt&gt;</code> et <code>&lt;dd&gt;</code> sont autorisés par HTML.</li>
+          <li>Les étoiles sont masquées (<code>aria-hidden="true"</code>) et remplacées par un texte lu : « 3 stars ».</li>
+          <li>« No. » est balisé en <code>&lt;abbr&gt;</code> : c'est une abréviation de « Number ».</li>
+          <li>Le titre est un vrai titre (<code>h3</code> sous « Julian Vane » sur la page), stylé en surtitre.</li>
+        </ul>
+      </section>
+
+      <section class="stack" aria-labelledby="sg-feature">
+        <h2 id="sg-feature">Bloc mis en avant</h2>
+        <p>Bloc <code>.feature</code> : une photo et un panneau gris contenant un texte et une seconde photo. <strong>Container query</strong> : le panneau place texte et photo côte à côte dès qu'il dépasse 34rem. Une container query ne peut pas modifier le conteneur lui-même : c'est pourquoi <code>.feature__content</code> se trouve à l'intérieur de <code>.feature__panel</code>.</p>
+        <div class="stack" lang="en">
+          <div class="feature">
+            <picture>
+              <source type="image/avif" srcset="assets/img/micro-seasonal-vegetables-480.avif 480w, assets/img/micro-seasonal-vegetables-960.avif 960w" sizes="(min-width: 48rem) 22rem, 100vw">
+              <img class="feature__photo" src="assets/img/micro-seasonal-vegetables-480.webp" srcset="assets/img/micro-seasonal-vegetables-480.webp 480w, assets/img/micro-seasonal-vegetables-960.webp 960w" sizes="(min-width: 48rem) 22rem, 100vw" width="480" height="576" loading="lazy" alt="Freshly picked radishes and their leaves on a marble table.">
+            </picture>
+            <div class="feature__panel">
+              <div class="feature__content">
+                <div class="feature__body">
+                  <h3 class="feature__title">The Micro-Seasonal Pulse</h3>
+                  <p>Our menu changes not by month, but by day.</p>
+                  <a class="button button--link" href="journal.html">Read the journal</a>
+                </div>
+                <picture>
+                  <source type="image/avif" srcset="assets/img/micro-seasonal-plating-420.avif 420w, assets/img/micro-seasonal-plating-840.avif 840w" sizes="(min-width: 48rem) 20rem, 100vw">
+                  <img class="feature__photo feature__photo--wide" src="assets/img/micro-seasonal-plating-420.webp" srcset="assets/img/micro-seasonal-plating-420.webp 420w, assets/img/micro-seasonal-plating-840.webp 840w" sizes="(min-width: 48rem) 20rem, 100vw" width="420" height="360" loading="lazy" alt="A chef places the final garnish on a plate with tweezers.">
+                </picture>
+              </div>
+            </div>
+          </div>
+        </div>
+        <h3>Code HTML</h3>
+        <pre><code>&lt;section class=&quot;feature container&quot;&gt;
+  &lt;picture&gt;&lt;img class=&quot;feature__photo&quot; …&gt;&lt;/picture&gt;
+  &lt;div class=&quot;feature__panel&quot;&gt;
+    &lt;div class=&quot;feature__content&quot;&gt;
+      &lt;div class=&quot;feature__body&quot;&gt;
+        &lt;h2 class=&quot;feature__title&quot;&gt;The Micro-Seasonal Pulse&lt;/h2&gt;
+        &lt;p&gt;…&lt;/p&gt;
+        &lt;a class=&quot;button button--link&quot; href=&quot;journal.html&quot;&gt;Read the journal&lt;/a&gt;
+      &lt;/div&gt;
+      &lt;picture&gt;&lt;img class=&quot;feature__photo feature__photo--wide&quot; …&gt;&lt;/picture&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+        <h3>Accessibilité</h3>
+        <ul>
+          <li>Sur le gris soutenu, le gris secondaire garde 5:1.</li>
+          <li>Images sous la ligne de flottaison en <code>loading="lazy"</code>, avec <code>width</code> et <code>height</code>.</li>
+        </ul>
+      </section>
+
+      <section class="stack" aria-labelledby="sg-cta">
+        <h2 id="sg-cta">Appel à l'action</h2>
+        <p>Bloc <code>.cta</code> : grand titre, phrase et bouton, centrés.</p>
+        <div class="stack" lang="en">
+          <div class="cta">
+            <h3 class="cta__title">Witness the Eclipse</h3>
+            <p class="cta__text">Seating is limited to twelve guests per evening.</p>
+            <a class="button" href="mailto:reservations@leclipse.example">Reserve a table <span class="visually-hidden">(by email)</span></a>
+          </div>
+        </div>
+        <h3>Code HTML</h3>
+        <pre><code>&lt;section class=&quot;cta container&quot; id=&quot;reserve&quot;&gt;
+  &lt;h2 class=&quot;cta__title&quot;&gt;Witness the Eclipse&lt;/h2&gt;
+  &lt;p class=&quot;cta__text&quot;&gt;…&lt;/p&gt;
+  &lt;a class=&quot;button&quot; href=&quot;mailto:…&quot;&gt;Reserve a table &lt;span class=&quot;visually-hidden&quot;&gt;(by email)&lt;/span&gt;&lt;/a&gt;
+&lt;/section&gt;</code></pre>
+        <h3>Accessibilité</h3>
+        <ul>
+          <li>Le texte masqué « (by email) » complète le nom du lien sans en changer le début : le libellé visible reste contenu dans le nom accessible (WCAG 2.5.3).</li>
+          <li>L'<code>id</code> de la section sert de cible au lien « Reserve » de l'en-tête.</li>
+        </ul>
+      </section>
+
+      <section class="stack" aria-labelledby="sg-footer">
+        <h2 id="sg-footer">Pied de page</h2>
+        <p>Bloc <code>.site-footer</code> : logo, copyright (<code>&lt;small&gt;</code>, prévu par HTML pour les mentions légales), liens, réseaux, bouton « Reserve » et crédit obligatoire de la maquette. Aucune <code>&lt;div&gt;</code> : chaque enfant est placé par <code>grid-template-areas</code>.</p>
+        <div class="stack" lang="en">
+          <footer class="site-footer">
+            <p class="site-footer__brand">L'Eclipse</p>
+            <small class="site-footer__copyright">© 2026 L'Eclipse. All rights reserved.</small>
+            <ul class="site-footer__links site-footer__links--legal">
+              <li>Privacy</li>
+              <li><a href="mailto:contact@leclipse.example">Contact <span class="visually-hidden">(by email)</span></a></li>
+            </ul>
+            <ul class="site-footer__links site-footer__links--social">
+              <li><a href="https://www.instagram.com/">Instagram</a></li>
+            </ul>
+            <a class="button button--raised site-footer__reserve" href="index.html#reserve">Reserve</a>
+            <p class="site-footer__credit">Design: “Restaurant Website Template (L'Eclipse)” by Bhavesh Bhakta, CC BY 4.0.</p>
+          </footer>
+        </div>
+        <h3>Code HTML</h3>
+        <pre><code>          &lt;footer class=&quot;site-footer&quot;&gt;
+            &lt;p class=&quot;site-footer__brand&quot;&gt;L&#x27;Eclipse&lt;/p&gt;
+            &lt;small class=&quot;site-footer__copyright&quot;&gt;© 2026 L&#x27;Eclipse. All rights reserved.&lt;/small&gt;
+            &lt;ul class=&quot;site-footer__links site-footer__links--legal&quot;&gt;
+              &lt;li&gt;Privacy&lt;/li&gt;
+              &lt;li&gt;&lt;a href=&quot;mailto:contact@leclipse.example&quot;&gt;Contact &lt;span class=&quot;visually-hidden&quot;&gt;(by email)&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+            &lt;ul class=&quot;site-footer__links site-footer__links--social&quot;&gt;
+              &lt;li&gt;&lt;a href=&quot;https://www.instagram.com/&quot;&gt;Instagram&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+            &lt;a class=&quot;button button--raised site-footer__reserve&quot; href=&quot;index.html#reserve&quot;&gt;Reserve&lt;/a&gt;
+            &lt;p class=&quot;site-footer__credit&quot;&gt;Design: “Restaurant Website Template (L&#x27;Eclipse)” by Bhavesh Bhakta, CC BY 4.0.&lt;/p&gt;
+          &lt;/footer&gt;</code></pre>
+        <h3>Variantes</h3>
+        <ul>
+          <li><code>.site-footer__links--legal</code> et <code>--social</code> : les deux listes de liens, placées dans leur zone de la grille.</li>
+        </ul>
+        <h3>Accessibilité</h3>
+        <ul>
+          <li>Une entrée sans page (Privacy, Terms, Press) reste du texte : un lien vers une destination inexistante ou vers le haut de la page tromperait sur sa cible (WCAG 2.4.4).</li>
+          <li>Les liens <code>mailto:</code> annoncent « (by email) » aux lecteurs d'écran : on sait qu'un logiciel de messagerie va s'ouvrir.</li>
+          <li>Liens d'au moins 24 px de haut (WCAG 2.5.8).</li>
+          <li>Le crédit cite le titre, l'auteur, le lien et la licence de la maquette.</li>
+        </ul>
       </section>
 
       <section class="stack" aria-labelledby="cards-title">

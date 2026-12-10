@@ -1,0 +1,50 @@
+@use "../abstracts" as *;
+
+// Citation : <figure class="quote">
+//   <blockquote class="quote__text"><p>…</p></blockquote>
+//   <figcaption class="quote__caption">Julian Vane</figcaption>
+// </figure>
+// --card : sur fond gris, avec marge intérieure.
+@layer components {
+  .quote {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+
+    // Guillemet doré décoratif : le texte alternatif vide ("")
+    // évite qu'un lecteur d'écran ne l'annonce.
+    &::before {
+      content: "\201D" / "";
+      block-size: 0.5em;
+      font-family: var(--font-serif);
+      font-size: var(--font-size-title-m);
+      font-weight: 800;
+      line-height: 1;
+      color: var(--color-primary);
+    }
+
+    &__text {
+      font-family: var(--font-serif);
+      font-size: var(--font-size-title-m);
+      font-style: italic;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    &__caption {
+      @include caps;
+
+      color: var(--color-text-muted);
+
+      &::before {
+        content: "\2014\00a0" / "";
+      }
+    }
+
+    &--card {
+      padding: var(--space-xl);
+      border: var(--size-border) solid var(--color-border);
+      background: var(--color-surface-alt);
+    }
+  }
+}

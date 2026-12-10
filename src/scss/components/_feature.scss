@@ -1,0 +1,73 @@
+@use "../abstracts" as *;
+
+// Bloc mis en avant : une photo, puis un panneau gris qui contient
+// un texte et une seconde photo.
+// <section class="feature">
+//   <picture><img class="feature__photo" …></picture>
+//   <div class="feature__panel">
+//     <div class="feature__content">
+//       <div class="feature__body">titre, texte, lien</div>
+//       <picture><img class="feature__photo feature__photo--wide" …></picture>
+//     </div>
+//   </div>
+// </section>
+// Container query : le contenu du panneau passe sur deux colonnes dès
+// que le panneau dépasse 34rem. Une container query ne peut pas
+// modifier le conteneur lui-même, d'où .feature__content à l'intérieur.
+@layer components {
+  .feature {
+    display: grid;
+    gap: var(--space-l);
+
+    @include from("md") {
+      grid-template-columns: 1fr 2.1fr;
+    }
+
+    &__photo {
+      inline-size: 100%;
+      block-size: 100%;
+      aspect-ratio: 5 / 6;
+      object-fit: cover;
+
+      &--wide {
+        aspect-ratio: 7 / 6;
+      }
+    }
+
+    &__panel {
+      container-type: inline-size;
+      display: grid;
+      align-items: center;
+      background: var(--color-surface-strong);
+    }
+
+    &__content {
+      display: grid;
+      gap: var(--space-l);
+      padding: var(--space-xl) var(--space-l);
+    }
+
+    // Le gris secondaire garde 5:1 sur ce fond soutenu
+    &__body {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-m);
+      color: var(--color-text-muted);
+    }
+
+    &__title {
+      font-size: var(--font-size-title-m);
+      color: var(--color-text);
+    }
+
+    @container (width > 34rem) {
+      &__content {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: var(--space-xl);
+        padding: var(--space-xl);
+      }
+    }
+  }
+}

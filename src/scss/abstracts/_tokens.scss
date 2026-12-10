@@ -9,6 +9,14 @@ $colors: (
   "surface": oklch(98.3% 0.001 0deg), // #FAF9F9 fond de page
   "surface-alt": oklch(96.5% 0.001 0deg), // #F4F3F3 sections alternées
   "border": oklch(57% 0.025 81deg / 20%), // #7F7667 à 20 %
+
+  // Ajouts (page Chef & Philosophy). Contrastes vérifiés :
+  // or et gris secondaire ≥ 5:1 sur toutes les surfaces ci-dessous.
+  "primary-hover": oklch(40% 0.08 83deg), // or foncé au survol
+  "surface-raised": oklch(100% 0 0deg), // #FFFFFF cartes blanches
+  "surface-strong": oklch(91.4% 0.001 0deg), // #E3E2E2 bloc Micro-Seasonal
+  "surface-glass": oklch(100% 0 0deg / 92%), // voile sur photo (5,4:1 au pire)
+  "shadow": oklch(22.5% 0.002 197deg / 12%),
 );
 
 $spaces: (
@@ -28,10 +36,40 @@ $font-sizes: (
   "m": 1rem, // 16px paragraphe
   "l": clamp(2.5rem, 1.913rem + 2.609vw, 4rem), // 64px h2
   "xl": clamp(3rem, 1.239rem + 7.826vw, 7.5rem), // 120px h1
+
+  // Ajouts : titres intermédiaires (cartes, citation, blocs).
+  // Écart max/min ≤ 2,5 : le texte double bien au zoom (WCAG 1.4.4).
+  "title-s": 1.5rem, // 24px nom du chef
+  "title-m": clamp(1.5rem, 1.1rem + 1.6vw, 2rem), // 32px citation
 );
 
 $radius: (
   "s": 0,
   "m": 0,
   "l": 0.75rem, // 12px
+);
+
+// Ajouts (page Chef & Philosophy)
+
+$font-families: (
+  "serif": "\"Playfair Display\", Georgia, serif",
+  "sans": "\"Inter\", system-ui, sans-serif",
+);
+
+// Interlettrage des capitales (surtitres, navigation, boutons)
+$trackings: (
+  "wide": 0.15em,
+  "wider": 0.25em,
+);
+
+$sizes: (
+  "container": 70rem, // 1120px de contenu sur la maquette de 1280px
+  "measure": 36rem, // longueur de ligne confortable
+  "measure-wide": 48rem,
+  "border": 1px,
+  "target": 1.5rem, // 24px, taille minimale d'une cible (WCAG 2.5.8)
+);
+
+$shadows: (
+  "s": 0 0.5rem 1.5rem var(--color-shadow),
 );

@@ -1,0 +1,29 @@
+@use "../abstracts" as *;
+
+// Appel à l'action centré : grand titre, phrase, bouton.
+// <section class="cta container" id="reserve">
+//   <h2 class="cta__title">…</h2>
+//   <p class="cta__text">…</p>
+//   <a class="button" href="…">…</a>
+// </section>
+@layer components {
+  .cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-l);
+
+    // 80px sur mobile, jusqu'à 160px sur grand écran (maquette)
+    padding-block: clamp(var(--space-2xl), 12vw, 2 * var(--space-2xl));
+    text-align: center;
+
+    &__title {
+      font-size: var(--font-size-l);
+    }
+
+    &__text {
+      max-inline-size: var(--size-measure-wide);
+      color: var(--color-text-muted);
+    }
+  }
+}
