@@ -1,0 +1,78 @@
+@use "../abstracts" as *;
+
+// Ouverture de page sur une photo pleine largeur : grand titre et
+// panneau translucide (chapeau + lien) posés par-dessus.
+// <header class="hero">
+//   <img class="hero__photo" …>
+//   <div class="hero__content container">
+//     <h1 class="hero__title">Poetry <span class="hero__accent">in motion.</span></h1>
+//     <div class="hero__panel">texte, lien</div>
+//   </div>
+// </header>
+// La photo et le contenu occupent la même cellule de grille : pas de
+// position absolue, la hauteur suit le contenu s'il déborde.
+@layer components {
+  .hero {
+    display: grid;
+
+    // minmax(0, 1fr) : la colonne ne s'élargit pas au mot le plus long
+    grid-template-columns: minmax(0, 1fr);
+    min-block-size: clamp(32rem, 85vh, 64rem);
+
+    &__photo {
+      grid-area: 1 / 1;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+
+    // Voile clair à gauche : le titre sombre reste lisible sur la photo
+    &__content {
+      display: grid;
+      grid-area: 1 / 1;
+      align-content: end;
+      justify-items: start;
+      gap: var(--space-xl);
+      padding-block: var(--space-2xl);
+      background: linear-gradient(
+        to right,
+        color-mix(in oklch, var(--color-surface) 75%, transparent),
+        transparent 75%
+      );
+    }
+
+    // Un mot long en capitales (« MOUVEMENT. ») ne doit jamais faire
+    // déborder la page : sous 400px environ, la taille suit la largeur
+    // de l'écran ; au-delà, c'est le token xl. Césure en dernier recours.
+    &__title {
+      font-size: min(var(--font-size-xl), 10vw + 0.5rem);
+      text-transform: uppercase;
+      hyphens: auto;
+      overflow-wrap: break-word;
+    }
+
+    // Italique purement visuel : un <span>, pas un <em>.
+    // Le décalage de la maquette n'apparaît qu'à partir de md.
+    &__accent {
+      display: block;
+      font-style: italic;
+
+      @include from("md") {
+        padding-inline-start: 0.5em;
+      }
+    }
+
+    &__panel {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-l);
+      max-inline-size: 28rem;
+      padding: var(--space-xl);
+      border: var(--size-border) solid var(--color-border);
+      background: var(--color-surface-glass);
+      backdrop-filter: blur(20px);
+      color: var(--color-text-muted);
+    }
+  }
+}

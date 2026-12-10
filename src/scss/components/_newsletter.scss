@@ -1,0 +1,113 @@
+@use "../abstracts" as *;
+
+// Inscription à la lettre d'information : titre et texte à gauche,
+// formulaire (un champ e-mail souligné + bouton flèche) à droite.
+// <section class="newsletter">
+//   <div class="newsletter__intro">titre, texte</div>
+//   <fw-newsletter>
+//     <form class="newsletter__form">
+//       <label class="eyebrow" for="…">Adresse e-mail</label>
+//       <p class="newsletter__help" id="…-help">Par exemple : …</p>
+//       <div class="newsletter__field">
+//         <input class="newsletter__input" … aria-describedby="…-help …-error">
+//         <button class="newsletter__submit" type="submit">icône + texte masqué</button>
+//       </div>
+//       <p class="newsletter__error" id="…-error"></p>
+//       <p class="newsletter__status" role="status"></p>
+//     </form>
+//   </fw-newsletter>
+// La validation est gérée par js/components/fw-newsletter.js.
+// </section>
+@layer components {
+  // Un élément personnalisé est en ligne par défaut : on en fait un bloc
+  fw-newsletter {
+    display: block;
+  }
+
+  .newsletter {
+    display: grid;
+    gap: var(--space-xl);
+
+    @include from("md") {
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+      gap: var(--space-2xl);
+    }
+
+    &__intro {
+      display: grid;
+      gap: var(--space-m);
+    }
+
+    &__title {
+      text-transform: uppercase;
+    }
+
+    &__text {
+      max-inline-size: var(--size-measure);
+      color: var(--color-text-muted);
+    }
+
+    &__form {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    // Aide visible plutôt qu'un placeholder, qui disparaît à la saisie
+    &__help {
+      font-size: var(--font-size-s);
+      color: var(--color-text-muted);
+    }
+
+    // Filet en gris secondaire : la limite du champ garde 3:1
+    // de contraste (WCAG 1.4.11), ce que le filet à 20 % n'offre pas.
+    &__field {
+      display: flex;
+      align-items: center;
+      border-block-end: var(--size-border) solid var(--color-text-muted);
+
+      // :has() : le filet suit l'état ARIA du champ. Il s'épaissit en
+      // plus de rougir : la couleur seule ne suffit pas (WCAG 1.4.1).
+      &:has([aria-invalid="true"]) {
+        border-block-end: calc(2 * var(--size-border)) solid var(--color-danger);
+      }
+    }
+
+    &__input {
+      flex: 1;
+      min-inline-size: 0;
+      padding-block: var(--space-s);
+      border: 0;
+      background: transparent;
+      color: var(--color-text);
+      font: inherit;
+    }
+
+    // Le texte du message dit quoi corriger : c'est lui qui signale
+    // l'erreur, la couleur ne fait que l'accompagner.
+    &__error {
+      color: var(--color-danger);
+
+      &:empty {
+        display: none;
+      }
+    }
+
+    &__submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: var(--size-target);
+      min-block-size: var(--size-target);
+      padding: var(--space-xs);
+      border: 0;
+      background: transparent;
+      color: var(--color-text);
+      cursor: pointer;
+
+      &:hover {
+        color: var(--color-primary);
+      }
+    }
+  }
+}

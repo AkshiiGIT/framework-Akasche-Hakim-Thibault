@@ -1,0 +1,112 @@
+@use "../abstracts" as *;
+
+// Grille « bento » : des tuiles de largeurs différentes.
+// <div class="bento container">
+//   <a class="bento__tile bento__tile--wide bento__media" href="…">
+//     <img class="bento__photo" …>
+//     <div class="bento__caption">titre, surtitre</div>
+//   </a>
+//   <article class="bento__tile bento__card">surtitre, titre, texte, lien</article>
+//   <article class="bento__tile bento__tile--wide bento__split">
+//     <img class="bento__photo" …>
+//     <div class="bento__card bento__card--muted">…</div>
+//   </article>
+// </div>
+// Une colonne sur mobile ; trois à partir de md, où une tuile --wide
+// en occupe deux.
+@layer components {
+  .bento {
+    display: grid;
+    gap: var(--space-l);
+
+    @include from("md") {
+      grid-template-columns: repeat(3, 1fr);
+
+      &__tile--wide {
+        grid-column: span 2;
+      }
+    }
+
+    &__photo {
+      inline-size: 100%;
+      block-size: 100%;
+      min-block-size: 20rem;
+      object-fit: cover;
+
+      // Noir et blanc, comme sur la maquette
+      &--mono {
+        filter: grayscale(1);
+      }
+    }
+
+    // Tuile texte : carte blanche bordée
+    &__card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: var(--space-m);
+      padding: var(--space-xl);
+      border: var(--size-border) solid var(--color-border);
+      background: var(--color-surface-raised);
+      color: var(--color-text-muted);
+
+      &--muted {
+        border-color: transparent;
+        background: var(--color-surface-alt);
+      }
+    }
+
+    &__title {
+      font-size: var(--font-size-title-m);
+      color: var(--color-text);
+
+      &--italic {
+        font-style: italic;
+      }
+    }
+
+    // Tuile photo : toute la tuile est un lien, le titre est posé
+    // sur un dégradé sombre qui garantit le contraste du texte blanc.
+    &__media {
+      position: relative;
+      display: grid;
+      color: var(--color-primary-contrast);
+      text-decoration: none;
+    }
+
+    // Format paysage de la maquette (739 × 415) : la photo ne dicte
+    // plus la hauteur de la rangée, elle s'étire si la carte voisine
+    // est plus haute.
+    &__media &__photo {
+      aspect-ratio: 16 / 9;
+    }
+
+    &__media &__title {
+      color: inherit;
+    }
+
+    &__media:hover &__title {
+      text-decoration: underline;
+    }
+
+    &__caption {
+      position: absolute;
+      inset: auto 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xs);
+      padding: var(--space-2xl) var(--space-xl) var(--space-xl);
+      background: linear-gradient(transparent, var(--color-scrim));
+    }
+
+    // Tuile en deux parties : photo et texte côte à côte sur grand écran
+    &__split {
+      display: grid;
+
+      @include from("lg") {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  }
+}

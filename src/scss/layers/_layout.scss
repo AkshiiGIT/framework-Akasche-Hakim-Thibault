@@ -55,4 +55,10 @@
       padding-block: var(--space-xl);
     }
   }
+
+  // Bande pleine largeur sur fond gris, pour alterner les sections.
+  // Se combine avec .section (espacement) et .container (marges).
+  .band {
+    background: var(--color-surface-alt);
+  }
 }
