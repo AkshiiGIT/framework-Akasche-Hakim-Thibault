@@ -1,0 +1,277 @@
+@use "../abstracts" as *;
+
+// Galerie (page Gallery de la maquette) : ouverture avec filtres,
+// mosaïque de photos, bouton « Voir plus » et visionneuse.
+// <fw-gallery class="gallery">
+//   <header class="gallery__intro">surtitre, titre, chapeau, filtres</header>
+//   <ul class="gallery__grid">
+//     <li class="gallery__item gallery__item--wide gallery__item--tower" data-category="interiors">
+//       <figure class="gallery__figure">
+//         <a class="gallery__link" href="grande-photo.webp"><picture>…</picture></a>
+//         <figcaption class="gallery__caption">…</figcaption>
+//       </figure>
+//     </li>
+//   </ul>
+//   <div class="gallery__more" data-gallery-more hidden><button class="button button--link">Voir plus</button></div>
+//   <dialog class="lightbox">…</dialog>
+// </fw-gallery>
+
+// Variantes de vignette (mosaïque, à partir de 58rem de large) :
+// --wide (2 colonnes), --tall (2 rangées), --tower (3 rangées).
+// Le placement automatique suit l'ordre du HTML : pas de « order »
+// ni de grid-auto-flow: dense, l'ordre de tabulation reste celui
+// qu'on voit (WCAG 2.4.3).
+// Sans JavaScript : les filtres et « Voir plus » sont masqués et
+// toutes les photos sont affichées ; chaque vignette est un lien
+// vers la grande photo.
+@layer components {
+  .gallery {
+    display: block;
+    container-type: inline-size;
+
+    // Ouverture : texte à gauche, filtres à droite à partir de md
+    &__intro {
+      display: grid;
+      gap: var(--space-m);
+      padding-block: var(--space-2xl) var(--space-xl);
+
+      @include from("md") {
+        grid-template-columns: minmax(0, var(--size-measure)) 1fr;
+        column-gap: var(--space-2xl);
+
+        > :not(.gallery__filters) {
+          grid-column: 1;
+        }
+      }
+    }
+
+    &__title {
+      font-size: var(--font-size-l);
+    }
+
+    &__lead {
+      color: var(--color-text-muted);
+    }
+
+    &__filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-l);
+
+      @include from("md") {
+        grid-column: 2;
+        grid-row: 3;
+        place-self: end;
+      }
+
+      @media (scripting: none) {
+        display: none;
+      }
+    }
+
+    // Bouton bascule : aria-pressed porte l'état, le CSS le suit
+    &__filter {
+      @include caps;
+
+      min-block-size: var(--size-target);
+      padding: var(--space-2xs) 0;
+      border: 0;
+      background: transparent;
+      color: var(--color-text);
+      cursor: pointer;
+
+      &:hover {
+        color: var(--color-primary);
+      }
+
+      &[aria-pressed="true"] {
+        color: var(--color-primary);
+        text-decoration: underline;
+        text-decoration-thickness: var(--size-border);
+        text-underline-offset: 0.5em;
+      }
+    }
+
+    &__grid {
+      display: grid;
+      gap: var(--space-l);
+      padding: 0;
+      list-style: none;
+    }
+
+    // Photos ajoutées par « Voir plus » : masquées au départ,
+    // seulement quand JavaScript peut les afficher.
+    @media (scripting: enabled) {
+      &:not([data-expanded]) &__item--extra {
+        display: none;
+      }
+    }
+
+    &__figure {
+      position: relative;
+      block-size: 100%;
+    }
+
+    &__link {
+      position: relative;
+      display: block;
+      block-size: 100%;
+      overflow: hidden;
+      background: var(--color-surface-strong);
+    }
+
+    &__photo {
+      inline-size: 100%;
+      block-size: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      transition: scale 0.6s ease;
+    }
+
+    &__link:hover &__photo {
+      scale: 1.04;
+    }
+
+    // Étiquette posée sur la photo (« The Aperitif ») : fond sombre
+    // translucide pour garder le contraste quelle que soit l'image.
+    // Le clic la traverse et atteint le lien.
+    &__caption {
+      @include caps;
+
+      position: absolute;
+      inset-block-end: var(--space-m);
+      inset-inline-start: var(--space-m);
+      padding: var(--space-2xs) var(--space-s);
+      background: var(--color-scrim);
+      color: var(--color-primary-contrast);
+      pointer-events: none;
+
+      // En haut à droite, surtitre + titre (« The Engine Room »)
+      &--top-end {
+        inset-block: var(--space-m) auto;
+        inset-inline: auto var(--space-m);
+        display: grid;
+        gap: var(--space-2xs);
+        padding: var(--space-s) var(--space-m);
+        text-align: end;
+      }
+    }
+
+    &__caption-title {
+      font-family: var(--font-serif);
+      font-size: var(--font-size-m);
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    &__more {
+      display: flex;
+      justify-content: center;
+      padding-block: var(--space-2xl);
+
+      // display: flex l'emporte sur l'attribut hidden : on le rétablit
+      &[hidden] {
+        display: none;
+      }
+    }
+
+    @container (width >= 36rem) {
+      &__grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    // Mosaïque : rangées d'une hauteur fixe, la photo remplit sa case
+    @container (width >= 58rem) {
+      &__grid {
+        grid-template-columns: repeat(3, 1fr);
+        grid-auto-rows: clamp(8rem, 13vw, 11rem);
+      }
+
+      &__photo {
+        position: absolute;
+        inset: 0;
+        aspect-ratio: auto;
+      }
+
+      &__item--wide {
+        grid-column: span 2;
+      }
+
+      &__item--tall {
+        grid-row: span 2;
+      }
+
+      &__item--tower {
+        grid-row: span 3;
+      }
+
+      // Une fois filtrée, la grille devient régulière : les cases
+      // restantes ne laisseraient sinon que des trous.
+      &__grid--filtered {
+        grid-auto-rows: clamp(14rem, 22vw, 20rem);
+
+        > .gallery__item {
+          grid-column: auto;
+          grid-row: auto;
+        }
+      }
+    }
+  }
+
+  // Visionneuse : un <dialog> natif ouvert avec showModal(). Le
+  // navigateur gère le piège du focus, la touche Échap et le fond.
+  .lightbox {
+    inline-size: min(100% - 2 * var(--space-m), 44rem);
+    max-block-size: calc(100dvh - 2 * var(--space-m));
+    margin: auto;
+    padding: var(--space-l);
+    border: var(--size-border) solid var(--color-border);
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+    box-shadow: var(--shadow-s);
+
+    &::backdrop {
+      background: var(--color-overlay);
+    }
+
+    &__figure {
+      display: grid;
+      gap: var(--space-m);
+    }
+
+    &__photo {
+      inline-size: 100%;
+      max-block-size: 65dvh;
+      object-fit: contain;
+      background: var(--color-surface-alt);
+    }
+
+    &__caption {
+      display: grid;
+      gap: var(--space-2xs);
+      color: var(--color-text-muted);
+    }
+
+    &__controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-s) var(--space-m);
+      margin-block-start: var(--space-l);
+    }
+
+    &__count {
+      @include caps;
+
+      margin-inline-end: auto;
+      color: var(--color-text-muted);
+    }
+  }
+
+  // Pas de défilement de la page derrière la visionneuse ouverte
+  :root:has(.lightbox[open]) {
+    overflow: hidden;
+  }
+}

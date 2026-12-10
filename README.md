@@ -53,13 +53,16 @@ Décrivez vos couches (`@layer`) et l'organisation de `src/scss/`.
 | Composant | Classe ou élément | Interactif | Accessibilité vérifiée |
 |---|---|---|---|
 | Bouton | `.button` | non | focus visible, contraste |
+| Galerie (filtres, « Voir plus ») | `<fw-gallery>`, `.gallery` | oui | boutons `aria-pressed`, résultat annoncé (`aria-live`), focus déplacé sur les photos ajoutées, fonctionne sans JavaScript |
+| Visionneuse | `<dialog class="lightbox">` | oui | `<dialog>` natif (piège du focus, Échap), flèches ← →, compteur annoncé, retour du focus sur la vignette |
 | … | … | … | … |
 
 ## Pages intégrées
 
 1. Accueil (`index.html`)
-2. …
-3. …
+2. Menu (`menu.html`)
+3. Gallery (`gallery.html`) : images de la maquette dans `assets/images-gallery/` (AVIF + WebP, 320 et 512 px)
+4. …
 
 ## Accessibilité et qualité
 

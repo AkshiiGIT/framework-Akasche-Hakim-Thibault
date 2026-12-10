@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Galerie – L'Eclipse</title>
+    <meta name="description" content="L'art de vivre et de recevoir : une visite en images de L'Eclipse, de la salle à la cave, de la cuisine à l'assiette.">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/main.css">
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Aller au contenu</a>
+
+    <header class="site-header container">
+      <a class="site-header__brand" href="index.html">L'Eclipse</a>
+      <nav class="nav" aria-label="Principale">
+        <fw-nav>
+          <button class="nav__toggle" type="button" aria-controls="nav-list" aria-expanded="false">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span class="visually-hidden">Navigation</span>
+          </button>
+          <ul class="nav__list" id="nav-list">
+            <li><a class="nav__link" href="menu.html">Menu</a></li>
+            <li><a class="nav__link" href="index.html">Philosophie</a></li>
+            <li><a class="nav__link" href="gallery.html" aria-current="page">Galerie</a></li>
+            <li><a class="nav__link" href="journal.html">Journal</a></li>
+          </ul>
+        </fw-nav>
+      </nav>
+      <a class="site-header__action" href="index.html#reserve">Réserver</a>
+    </header>
+
+    <main id="content" class="container">
+      <fw-gallery class="gallery">
+        <header class="gallery__intro">
+          <p class="eyebrow">Récit visuel</p>
+          <h1 class="gallery__title">L'art de vivre et de recevoir.</h1>
+          <p class="gallery__lead">Une exploration en images de notre savoir-faire de saison, du silence architectural de nos salles et de la précision méticuleuse derrière chaque assiette.</p>
+          <!-- Masqués sans JavaScript (ils ne serviraient à rien) -->
+          <div class="gallery__filters" role="group" aria-label="Filtrer les photos">
+            <button class="gallery__filter" type="button" aria-pressed="true" data-filter="all">Tout</button>
+            <button class="gallery__filter" type="button" aria-pressed="false" data-filter="interiors">Intérieurs</button>
+            <button class="gallery__filter" type="button" aria-pressed="false" data-filter="cuisine">Cuisine</button>
+            <button class="gallery__filter" type="button" aria-pressed="false" data-filter="craft">Savoir-faire</button>
+          </div>
+        </header>
+
+        <p class="visually-hidden" aria-live="polite" data-gallery-status></p>
+
+        <h2 class="visually-hidden">Photographies</h2>
+        <ul class="gallery__grid">
+            <li class="gallery__item gallery__item--wide gallery__item--tower" data-category="interiors">
+              <figure class="gallery__figure">
+                <a class="gallery__link" href="assets/images-gallery/gallery-dining-room-512.webp">
+                  <picture>
+                    <source type="image/avif" srcset="assets/images-gallery/gallery-dining-room-320.avif 320w, assets/images-gallery/gallery-dining-room-512.avif 512w" sizes="(min-width: 78rem) 46rem, (min-width: 36rem) 62vw, 100vw">
+                    <img class="gallery__photo" src="assets/images-gallery/gallery-dining-room-320.webp" srcset="assets/images-gallery/gallery-dining-room-320.webp 320w, assets/images-gallery/gallery-dining-room-512.webp 512w" sizes="(min-width: 78rem) 46rem, (min-width: 36rem) 62vw, 100vw" width="512" height="512" fetchpriority="high" alt="La salle à manger : une longue table en pierre sous un lustre en verre, encadrée de hautes fenêtres.">
+                  </picture>
+                  <span class="visually-hidden">(agrandir)</span>
+                </a>
+              </figure>
+            </li>
+
+            <li class="gallery__item gallery__item--tall" data-category="cuisine">
+              <figure class="gallery__figure">
+                <a class="gallery__link" href="assets/images-gallery/gallery-scallop-512.webp">
+                  <picture>
+                    <source type="image/avif" srcset="assets/images-gallery/gallery-scallop-320.avif 320w, assets/images-gallery/gallery-scallop-512.avif 512w" sizes="(min-width: 78rem) 23rem, (min-width: 36rem) 48vw, 100vw">
+                    <img class="gallery__photo" src="assets/images-gallery/gallery-scallop-320.webp" srcset="assets/images-gallery/gallery-scallop-320.webp 320w, assets/images-gallery/gallery-scallop-512.webp 512w" sizes="(min-width: 78rem) 23rem, (min-width: 36rem) 48vw, 100vw" width="512" height="512" alt="Une Saint-Jacques snackée sur une purée d'herbes, servie dans une assiette grise texturée.">
+                  </picture>
+                  <span class="visually-hidden">(agrandir)</span>
+                </a>
+              </figure>
+            </li>
+
+            <li class="gallery__item" data-category="craft">
+              <figure class="gallery__figure">
+                <a class="gallery__link" href="assets/images-gallery/gallery-chef-hands-512.webp">
+                  <picture>
+                    <source type="image/avif" srcset="assets/images-gallery/gallery-chef-hands-320.avif 320w, assets/images-gallery/gallery-chef-hands-512.avif 512w" sizes="(min-width: 78rem) 23rem, (min-width: 36rem) 48vw, 100vw">
+                    <img class="gallery__photo" src="assets/images-gallery/gallery-chef-hands-320.webp" srcset="assets/images-gallery/gallery-chef-hands-320.webp 320w, assets/images-gallery/gallery-chef-hands-512.webp 512w" sizes="(min-width: 78rem) 23rem, (min-width: 36rem) 48vw, 100vw" width="512" height="512" alt="Les mains d'un chef déposent une garniture à la pince, au-dessus d'une assiette fumante.">
+                  </picture>
+                  <span class="visually-hidden">(agrandir)</span>
+                </a>
+              </figure>
+            </li>
+
+            <li class="gallery__item gallery__item--tall" data-category="cuisine">
+              <figure class="gallery__figure">
+                <a class="gallery__link" href="assets/images-gallery/gallery-aperitif-512.webp">
+                  <picture>
+                    <source type="image/avif" srcset="assets/images-gallery/gallery-aperitif-320.avif 320w, assets/images-gallery/gallery-aperitif-512.avif 512w" sizes="(min-width: 78rem) 23rem, (min-width: 36rem) 48vw, 100vw">
+                    <img class="gallery__photo" src="assets/images-gallery/gallery-aperitif-320.webp" srcset="assets/images-gallery/gallery-aperitif-320.webp 320w, assets/images-gallery/gallery-aperitif-512.webp 512w" sizes="(min-width: 78rem) 23rem, (min-width: 36rem) 48vw, 100vw" width="512" height="512" loading="lazy" alt="Un grand verre d'apéritif glacé, terminé par un zeste de citron.">
+                  </picture>
+                  <span class="visually-hidden">(agrandir)</span>
+                </a>
+                <figcaption class="gallery__caption">L'Apéritif</figcaption>
+              </figure>
+            </li>
+
+            <li class="gallery__item gallery__item--wide gallery__item--tall" data-category="craft">
+              <figure class="gallery__figure">
+                <a class="gallery__link" href="assets/images-gallery/gallery-engine-room-512.webp">
+                  <picture>
+                    <source type="image/avif" srcset="assets/images-gallery/gallery-engine-room-320.avif 320w, assets/images-gallery/gallery-engine-room-512.avif 512w" sizes="(min-width: 78rem) 23rem, (min-width: 36rem) 48vw, 100vw">
+                    <img class="gallery__photo" src="assets/images-gallery/gallery-engine-room-320.webp" srcset="assets/images-gallery/gallery-engine-room-320.webp 320w, assets/images-gallery/gallery-engine-room-512.webp 512w" sizes="(min-width: 78rem) 23rem, (min-width: 36rem) 48vw, 100vw" width="512" height="512" loading="lazy" alt="Des chefs au travail dans la cuisine ouverte, sous des rangées de lampes en cuivre.">
+                  </picture>
+                  <span class="visually-hidden">(agrandir)</span>
+                </a>
+                <figcaption class="gallery__caption gallery__caption--top-end">
+                  <span>Les coulisses</span>
+                  <span class="gallery__caption-title">Le cœur de la cuisine</span>
+                </figcaption>
+              </figure>
+            </li>
+
+            <li class="gallery__item gallery__item--tower" data-category="interiors">
+              <figure class="gallery__figure">
+                <a class="gallery__link" href="assets/images-gallery/gallery-wine-wall-512.webp">
+                  <picture>
+                    <source type="image/avif" srcset="assets/images-gallery/gallery-wine-wall-320.avif 320w, assets/images-gallery/gallery-wine-wall-512.avif 512w" sizes="(min-width: 78rem) 23rem, (min-width: 36rem) 48vw, 100vw">
+                    <img class="gallery__photo" src="assets/images-gallery/gallery-wine-wall-320.webp" srcset="assets/images-gallery/gallery-wine-wall-320.webp 320w, assets/images-gallery/gallery-wine-wall-512.webp 512w" sizes="(min-width: 78rem) 23rem, (min-width: 36rem) 48vw, 100vw" width="512" height="512" loading="lazy" alt="Un mur de bouteilles de vin du sol au plafond, éclairé de l'intérieur.">
+                  </picture>
+                  <span class="visually-hidden">(agrandir)</span>
+                </a>
+              </figure>
+            </li>
+
+            <li class="gallery__item gallery__item--tall" data-category="interiors">
+              <figure class="gallery__figure">
+                <a class="gallery__link" href="assets/images-gallery/gallery-table-512.webp">
+                  <picture>
+                    <source type="image/avif" srcset="assets/images-gallery/gallery-table-320.avif 320w, assets/images-gallery/gallery-table-512.avif 512w" sizes="(min-width: 78rem) 23rem, (min-width: 36rem) 48vw, 100vw">
+                    <img class="gallery__photo" src="assets/images-gallery/gallery-table-320.webp" srcset="assets/images-gallery/gallery-table-320.webp 320w, assets/images-gallery/gallery-table-512.webp 512w" sizes="(min-width: 78rem) 23rem, (min-width: 36rem) 48vw, 100vw" width="512" height="512" loading="lazy" alt="Une table dressée avec un petit vase de fleurs séchées et une serviette en lin pliée.">
+                  </picture>
+                  <span class="visually-hidden">(agrandir)</span>
+                </a>
+              </figure>
+            </li>
+
+            <li class="gallery__item gallery__item--tower" data-category="interiors">
+              <figure class="gallery__figure">
+                <a class="gallery__link" href="assets/images-gallery/gallery-arch-room-512.webp">
+                  <picture>
+                    <source type="image/avif" srcset="assets/images-gallery/gallery-arch-room-320.avif 320w, assets/images-gallery/gallery-arch-room-512.avif 512w" sizes="(min-width: 78rem) 23rem, (min-width: 36rem) 48vw, 100vw">
+                    <img class="gallery__photo" src="assets/images-gallery/gallery-arch-room-320.webp" srcset="assets/images-gallery/gallery-arch-room-320.webp 320w, assets/images-gallery/gallery-arch-room-512.webp 512w" sizes="(min-width: 78rem) 23rem, (min-width: 36rem) 48vw, 100vw" width="512" height="512" loading="lazy" alt="Un salon privé vu à travers une porte en arche illuminée.">
+                  </picture>
+                  <span class="visually-hidden">(agrandir)</span>
+                </a>
+              </figure>
+            </li>
+
+            <li class="gallery__item gallery__item--tall gallery__item--extra" data-category="cuisine">
+              <figure class="gallery__figure">
+                <a class="gallery__link" href="assets/images-gallery/gallery-garden-plate-512.webp">
+                  <picture>
+                    <source type="image/avif" srcset="assets/images-gallery/gallery-garden-plate-320.avif 320w, assets/images-gallery/gallery-garden-plate-512.avif 512w" sizes="(min-width: 78rem) 23rem, (min-width: 36rem) 48vw, 100vw">
+                    <img class="gallery__photo" src="assets/images-gallery/gallery-garden-plate-320.webp" srcset="assets/images-gallery/gallery-garden-plate-320.webp 320w, assets/images-gallery/gallery-garden-plate-512.webp 512w" sizes="(min-width: 78rem) 23rem, (min-width: 36rem) 48vw, 100vw" width="512" height="512" loading="lazy" alt="Une assiette colorée de légumes rôtis parsemée de fleurs comestibles.">
+                  </picture>
+                  <span class="visually-hidden">(agrandir)</span>
+                </a>
+              </figure>
+            </li>
+
+            <li class="gallery__item gallery__item--tall gallery__item--extra" data-category="craft">
+              <figure class="gallery__figure">
+                <a class="gallery__link" href="assets/images-gallery/gallery-final-touch-512.webp">
+                  <picture>
+                    <source type="image/avif" srcset="assets/images-gallery/gallery-final-touch-320.avif 320w, assets/images-gallery/gallery-final-touch-512.avif 512w" sizes="(min-width: 78rem) 23rem, (min-width: 36rem) 48vw, 100vw">
+                    <img class="gallery__photo" src="assets/images-gallery/gallery-final-touch-320.webp" srcset="assets/images-gallery/gallery-final-touch-320.webp 320w, assets/images-gallery/gallery-final-touch-512.webp 512w" sizes="(min-width: 78rem) 23rem, (min-width: 36rem) 48vw, 100vw" width="512" height="512" loading="lazy" alt="Un chef en tablier sombre apporte la touche finale à une assiette, à la pince.">
+                  </picture>
+                  <span class="visually-hidden">(agrandir)</span>
+                </a>
+              </figure>
+            </li>
+
+            <li class="gallery__item gallery__item--tall gallery__item--extra" data-category="cuisine">
+              <figure class="gallery__figure">
+                <a class="gallery__link" href="assets/images-gallery/gallery-lamb-512.webp">
+                  <picture>
+                    <source type="image/avif" srcset="assets/images-gallery/gallery-lamb-320.avif 320w, assets/images-gallery/gallery-lamb-512.avif 512w" sizes="(min-width: 78rem) 23rem, (min-width: 36rem) 48vw, 100vw">
+                    <img class="gallery__photo" src="assets/images-gallery/gallery-lamb-320.webp" srcset="assets/images-gallery/gallery-lamb-320.webp 320w, assets/images-gallery/gallery-lamb-512.webp 512w" sizes="(min-width: 78rem) 23rem, (min-width: 36rem) 48vw, 100vw" width="512" height="512" loading="lazy" alt="Des tranches d'agneau rosé aux herbes fraîches, sur une assiette en pierre sombre.">
+                  </picture>
+                  <span class="visually-hidden">(agrandir)</span>
+                </a>
+              </figure>
+            </li>
+        </ul>
+
+        <!-- Affiché par <fw-gallery> : sans JavaScript, toutes les photos sont déjà là -->
+        <div class="gallery__more" data-gallery-more hidden>
+          <button class="button button--link" type="button">Voir plus <span class="visually-hidden">de photos</span></button>
+        </div>
+
+        <!-- Visionneuse : remplie et ouverte par <fw-gallery> -->
+        <dialog class="lightbox" aria-labelledby="lightbox-caption">
+          <figure class="lightbox__figure">
+            <figcaption class="lightbox__caption" id="lightbox-caption"></figcaption>
+          </figure>
+          <div class="lightbox__controls">
+            <p class="lightbox__count" aria-live="polite"></p>
+            <button class="button button--ghost" type="button" data-gallery-prev>Précédente <span class="visually-hidden">photo</span></button>
+            <button class="button button--ghost" type="button" data-gallery-next>Suivante <span class="visually-hidden">photo</span></button>
+            <form method="dialog">
+              <button class="button" type="submit" autofocus>Fermer</button>
+            </form>
+          </div>
+        </dialog>
+      </fw-gallery>
+    </main>
+
+    <footer class="site-footer container">
+      <p class="site-footer__brand">L'Eclipse</p>
+      <ul class="site-footer__links site-footer__links--legal">
+        <li>Confidentialité</li>
+        <li>Mentions légales</li>
+        <li>Presse</li>
+        <li><a href="mailto:contact@leclipse.example">Contact <span class="visually-hidden">(par e-mail)</span></a></li>
+      </ul>
+      <ul class="site-footer__links site-footer__links--social">
+        <li><a href="https://www.instagram.com/">Instagram</a></li>
+        <li><a href="https://twitter.com/">Twitter</a></li>
+      </ul>
+      <a class="button button--raised site-footer__reserve" href="index.html#reserve">Réserver</a>
+      <p class="site-footer__credit">Maquette : <a href="https://www.figma.com/community/file/1643638758686893585/restaurant-website-template" hreflang="en">« Restaurant Website Template (L'Eclipse) »</a>, Bhavesh Bhakta, licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>.</p>
+      <small class="site-footer__copyright">© 2026 L'Eclipse. Tous droits réservés.</small>
+    </footer>
+  </body>
+</html>
