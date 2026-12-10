@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Découvrez le menu saisonnier du restaurant L’Éclipse.">
+  <title>Le Menu — L’Éclipse</title>
+  <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#content">Aller au contenu</a>
+
+
+
+
+
+  <!-- 
+  Navigation 
+  -->
+  <header class="site-header container">
+      <a class="site-header__brand" href="index.html">L'Eclipse</a>
+      <nav class="nav" aria-label="Main">
+        <fw-nav>
+          <button class="nav__toggle" type="button" aria-controls="nav-list" aria-expanded="false">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span class="visually-hidden">Navigation</span>
+          </button>
+          <ul class="nav__list" id="nav-list">
+            <li><a class="nav__link" href="menu.html" aria-current="page">Menu</a></li>
+            <li><a class="nav__link" href="index.html">Philosophy</a></li>
+            <li class="nav__item" href="#">Gallery</li>
+            <li><a class="nav__link" href="journal.html">Journal</a></li>
+          </ul>
+        </fw-nav>
+      </nav>
+      <a class="site-header__action" href="#reserve">Reserve</a>
+    </header>
+
+
+
+
+  <main id="content">
+
+    <div class="container">
+
+
+
+
+
+
+
+      <!-- 
+      Introduction 
+      -->
+      <header class="page-intro">
+        <div>
+          <p class="eyebrow">COLLECTION D'AUTOMNE 2024</p>
+          <h1>La Récolte.</h1>
+        </div>
+
+        <p class="page-intro__description">
+          Une exploration sensorielle d'un paysage en pleine mutation.
+          Notre sélection saisonnière met l'accent sur la profondeur
+          des tons terreux, les textures préservées et la chaleur
+          du soleil couchant.
+        </p>
+      </header>
+
+
+
+
+
+
+
+
+      <!-- 
+      Entrées 
+      -->
+      <section class="section" aria-labelledby="opening">
+
+        <h2 class="section-heading" id="opening">Les Entrées.</h2>
+
+        <div class="editorial">
+          <div class="editorial__grid editorial__grid--opening">
+
+            <img class="editorial__image editorial__image--square"
+                src="assets/images-menu/opening.webp"
+                alt="Carpaccio de radis roses">
+
+            <ul class="dish-list dish-list--spacious">
+
+              <li class="dish-list__item">
+                <h3 class="dish-list__name">Champignons des bois fumés</h3>
+                <span class="dish-list__price">24 €</span>
+                <p class="dish-list__description">
+                  Champignons sauvages grillés, ail noir,
+                  crème fumée et thym.
+                </p>
+              </li>
+
+              <li class="dish-list__item">
+                <h3 class="dish-list__name">Carpaccio de betteraves</h3>
+                <span class="dish-list__price">22 €</span>
+                <p class="dish-list__description">
+                  Fines tranches de betteraves, fromage de chèvre,
+                  agrumes et herbes fraîches.
+                </p>
+              </li>
+
+              <li class="dish-list__item">
+                <h3 class="dish-list__name">Saint-Jacques de l'Atlantique</h3>
+                <span class="dish-list__price">32 €</span>
+                <p class="dish-list__description">
+                  Noix de Saint-Jacques, purée de chou-fleur,
+                  beurre noisette et yuzu.
+                </p>
+              </li>
+
+            </ul>
+          </div>
+        </div>
+
+      </section>
+
+
+
+
+
+      <!-- 
+      Plats 
+      -->
+      <section class="section" aria-labelledby="essence">
+
+        <h2 class="section-heading" id="essence">Les Plats.</h2>
+
+        <div class="editorial">
+          <div class="editorial__grid editorial__grid--feature">
+
+            <ul class="dish-list">
+
+              <li class="dish-list__item">
+                <h3 class="dish-list__name">Bœuf Wagyu maturé</h3>
+                <span class="dish-list__price">78 €</span>
+                <p class="dish-list__description">
+                  Bœuf maturé, échalotes rôties,
+                  jus au vin rouge et légumes de saison.
+                </p>
+              </li>
+
+              <li class="dish-list__item">
+                <h3 class="dish-list__name">Turbot de ligne</h3>
+                <span class="dish-list__price">56 €</span>
+                <p class="dish-list__description">
+                  Turbot, beurre blanc, herbes du jardin
+                  et citron confit.
+                </p>
+              </li>
+
+              <li class="dish-list__item">
+                <h3 class="dish-list__name">Courge d'automne rôtie</h3>
+                <span class="dish-list__price">38 €</span>
+                <p class="dish-list__description">
+                  Courge rôtie, graines torréfiées,
+                  miso et légumes d'automne.
+                </p>
+              </li>
+
+            </ul>
+
+            <img class="editorial__image editorial__image--portrait"
+                src="assets/images-menu/essence.webp"
+                alt="Médaillon de bœuf Wagyu"
+                loading="lazy">
+
+            <div class="editorial__aside">
+
+              <aside class="editorial-note" aria-labelledby="chef-note">
+                <h3 class="eyebrow" id="chef-note">Note du chef</h3>
+                <p>
+                  Chaque plat est le reflet de la nature.
+                  Nous travaillons au rythme des saisons
+                  pour révéler le caractère de chaque ingrédient.
+                </p>
+              </aside>
+
+              <ul class="dish-list">
+                <li class="dish-list__item">
+                  <h3 class="dish-list__name">Porc fermier</h3>
+                  <span class="dish-list__price">48 €</span>
+                  <p class="dish-list__description">
+                    Porc cuit lentement, pommes,
+                    graines de moutarde et jus délicat.
+                  </p>
+                </li>
+              </ul>
+
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+
+
+
+
+
+
+    
+    <!-- 
+    Cave et boissons 
+     -->
+    <section class="band" id="wine" aria-labelledby="wine-title">
+
+      <div class="container editorial">
+        <div class="editorial__grid editorial__grid--balanced">
+
+          <div class="stack">
+
+            <p class="eyebrow">Notre sélection</p>
+            <h2 id="wine-title">La Cave.</h2>
+
+            <ul class="dish-list dish-list--compact">
+
+              <li class="dish-list__item">
+                <h3 class="dish-list__name">Accord mets et vins</h3>
+                <span class="dish-list__price">75 €</span>
+                <p class="dish-list__description">
+                  Une sélection de vins d'exception
+                  pour accompagner votre repas.
+                </p>
+              </li>
+
+              <li class="dish-list__item">
+                <h3 class="dish-list__name">Grands crus</h3>
+                <span class="dish-list__price">120 €</span>
+                <p class="dish-list__description">
+                  Des millésimes rares issus de nos régions
+                  viticoles préférées.
+                </p>
+              </li>
+
+              <li class="dish-list__item">
+                <h3 class="dish-list__name">Accord sans alcool</h3>
+                <span class="dish-list__price">45 €</span>
+                <p class="dish-list__description">
+                  Un voyage entre infusions, extraits botaniques
+                  et jus de saison.
+                </p>
+              </li>
+
+            </ul>
+          </div>
+
+          <img class="editorial__image editorial__image--cellar"
+              src="assets/images-menu/liquid.webp"
+              alt="Cave à vins du restaurant"
+              loading="lazy">
+
+        </div>
+      </div>
+
+    </section>
+
+
+
+
+
+
+
+
+    <!--
+    Réservation 
+    -->
+    <section class="container callout"
+             id="experience"
+             aria-labelledby="experience-title">
+
+      <h2 id="experience-title">Savourez la saison.</h2>
+
+      <div class="actions">
+
+        <button class="button button--primary"
+                type="button"
+                data-dialog-open="reservation">
+          Réserver une table
+        </button>
+
+        <button class="button button--ghost"
+                type="button"
+                data-print>
+          Télécharger le menu
+        </button>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+
+
+
+
+
+
+
+  <!-- Pied de page -->
+  <footer class="site-footer container">
+      <p class="site-footer__brand">L'Eclipse</p>
+      <small class="site-footer__copyright">© 2026 L'Eclipse. Tout droit réservé.</small>
+
+      <ul class="site-footer__links site-footer__links--legal">
+        <li>Privacy</li>
+        <li>Terms</li>
+        <li>Press</li>
+        <li><a href="mailto:contact@leclipse.example">Contacte <span class="visually-hidden">(by email)</span></a></li>
+      </ul>
+      <ul class="site-footer__links site-footer__links--social">
+        <li><a href="https://www.instagram.com/">Instagram</a></li>
+        <li><a href="https://twitter.com/">Twitter</a></li>
+      </ul>
+
+      <a class="button button--raised site-footer__reserve" href="#reserve">Reserver</a>
+      <p class="site-footer__credit">Design: <a href="https://www.figma.com/community/file/1643638758686893585/restaurant-website-template">“Restaurant Website Template (L'Eclipse)”</a> by Bhavesh Bhakta, Figma Community, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Integrated with the Penumbra framework.</p>
+    </footer>
+
+  <!-- Fenêtre de réservation -->
+  <dialog class="dialog" id="reservation" aria-labelledby="reservation-title">
+    <div class="dialog__inner">
+
+      <h2 id="reservation-title">Réserver une table.</h2>
+
+      <p>
+        Les réservations ne sont pas disponibles sur ce projet étudiant.
+      </p>
+
+      <form method="dialog">
+        <button class="button button--primary" type="submit">
+          Fermer
+        </button>
+      </form>
+
+    </div>
+  </dialog>
+
+</body>
+</html>
