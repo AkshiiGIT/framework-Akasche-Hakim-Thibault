@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Découvrez le menu saisonnier du restaurant L’Éclipse.">
   <title>Le Menu — L’Éclipse</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/main.css">
   <script type="module" src="js/main.js"></script>
 </head>
@@ -21,7 +22,7 @@
   -->
   <header class="site-header container">
       <a class="site-header__brand" href="index.html">L'Eclipse</a>
-      <nav class="nav" aria-label="Main">
+      <nav class="nav" aria-label="Principale">
         <fw-nav>
           <button class="nav__toggle" type="button" aria-controls="nav-list" aria-expanded="false">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
@@ -29,13 +30,13 @@
           </button>
           <ul class="nav__list" id="nav-list">
             <li><a class="nav__link" href="menu.html" aria-current="page">Menu</a></li>
-            <li><a class="nav__link" href="index.html">Philosophy</a></li>
-            <li class="nav__item" href="#">Gallery</li>
+            <li><a class="nav__link" href="index.html">Philosophie</a></li>
+            <li class="nav__item">Galerie</li>
             <li><a class="nav__link" href="journal.html">Journal</a></li>
           </ul>
         </fw-nav>
       </nav>
-      <a class="site-header__action" href="#reserve">Reserve</a>
+      <a class="site-header__action" href="index.html#reserve">Réserver</a>
     </header>
 
 
@@ -311,23 +312,21 @@
 
   <!-- Pied de page -->
   <footer class="site-footer container">
-      <p class="site-footer__brand">L'Eclipse</p>
-      <small class="site-footer__copyright">© 2026 L'Eclipse. Tout droit réservé.</small>
-
-      <ul class="site-footer__links site-footer__links--legal">
-        <li>Privacy</li>
-        <li>Terms</li>
-        <li>Press</li>
-        <li><a href="mailto:contact@leclipse.example">Contacte <span class="visually-hidden">(by email)</span></a></li>
-      </ul>
-      <ul class="site-footer__links site-footer__links--social">
-        <li><a href="https://www.instagram.com/">Instagram</a></li>
-        <li><a href="https://twitter.com/">Twitter</a></li>
-      </ul>
-
-      <a class="button button--raised site-footer__reserve" href="#reserve">Reserver</a>
-      <p class="site-footer__credit">Design: <a href="https://www.figma.com/community/file/1643638758686893585/restaurant-website-template">“Restaurant Website Template (L'Eclipse)”</a> by Bhavesh Bhakta, Figma Community, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Integrated with the Penumbra framework.</p>
-    </footer>
+    <p class="site-footer__brand">L'Eclipse</p>
+    <ul class="site-footer__links site-footer__links--legal">
+      <li>Confidentialité</li>
+      <li>Mentions légales</li>
+      <li>Presse</li>
+      <li><a href="mailto:contact@leclipse.example">Contact <span class="visually-hidden">(par e-mail)</span></a></li>
+    </ul>
+    <ul class="site-footer__links site-footer__links--social">
+      <li><a href="https://www.instagram.com/">Instagram</a></li>
+      <li><a href="https://twitter.com/">Twitter</a></li>
+    </ul>
+    <a class="button button--raised site-footer__reserve" href="index.html#reserve">Réserver</a>
+    <p class="site-footer__credit">Maquette : <a href="https://www.figma.com/community/file/1643638758686893585/restaurant-website-template" hreflang="en">« Restaurant Website Template (L'Eclipse) »</a>, Bhavesh Bhakta, licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>.</p>
+    <small class="site-footer__copyright">© 2026 L'Eclipse. Tous droits réservés.</small>
+  </footer>
 
   <!-- Fenêtre de réservation -->
   <dialog class="dialog" id="reservation" aria-labelledby="reservation-title">
