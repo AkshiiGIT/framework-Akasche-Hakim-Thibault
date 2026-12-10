@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Découvrez le menu saisonnier du restaurant L’Éclipse.">
   <title>Le Menu — L’Éclipse</title>
-  <link rel="stylesheet" href="css/framework.css">
+  <link rel="stylesheet" href="css/main.css">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -19,36 +19,27 @@
   <!-- 
   Navigation 
   -->
-  <header class="site-header">
-    <div class="container site-header__inner">
-
-      <a class="wordmark" href="index.html">L’ÉCLIPSE</a>
-
-      <button class="site-header__toggle button button--outline"
-              type="button"
-              aria-expanded="false"
-              aria-controls="primary-nav"
-              hidden>
-        Menu
-      </button>
-
-      <nav class="site-nav" id="primary-nav" aria-label="Navigation principale">
-        <ul class="site-nav__list">
-          <li><a href="#" aria-current="page">Menu</a></li>
-          <li><a href="#">Philosophie</a></li>
-          <li><a href="#">La Cave</a></li>
-          <li><a href="#">Contact</a></li>
-        </ul>
+  <header class="site-header container">
+      <a class="site-header__brand" href="index.html">L'Eclipse</a>
+      <nav class="nav" aria-label="Main">
+        <fw-nav>
+          <button class="nav__toggle" type="button" aria-controls="nav-list" aria-expanded="false">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span class="visually-hidden">Navigation</span>
+          </button>
+          <ul class="nav__list" id="nav-list">
+            <li><a class="nav__link" href="menu.html" aria-current="page">Menu</a></li>
+            <li><a class="nav__link" href="index.html">Philosophy</a></li>
+            <li class="nav__item" href="#">Gallery</li>
+            <li><a class="nav__link" href="journal.html">Journal</a></li>
+          </ul>
+        </fw-nav>
       </nav>
+      <a class="site-header__action" href="#reserve">Reserve</a>
+    </header>
 
-      <button class="button button--primary site-header__action"
-              type="button"
-              data-dialog-open="reservation">
-        Réserver
-      </button>
 
-    </div>
-  </header>
+
 
   <main id="content">
 
@@ -95,12 +86,8 @@
           <div class="editorial__grid editorial__grid--opening">
 
             <img class="editorial__image editorial__image--square"
-                 src="assets/images-menu/opening.webp"
-                 srcset="assets/images/opening-400.webp 400w,
-                         assets/images/opening-800.webp 800w"
-                 sizes="(min-width: 760px) 55vw, 100vw"
-                 width="800" height="800"
-                 alt="Carpaccio de radis roses accompagné d'herbes fraîches">
+                src="assets/images-menu/opening.webp"
+                alt="Carpaccio de radis roses">
 
             <ul class="dish-list dish-list--spacious">
 
@@ -183,13 +170,9 @@
             </ul>
 
             <img class="editorial__image editorial__image--portrait"
-                 src="assets/images/essence-800.webp"
-                 srcset="assets/images/essence-400.webp 400w,
-                         assets/images/essence-800.webp 800w"
-                 sizes="(min-width: 960px) 36vw, 100vw"
-                 width="800" height="1200"
-                 alt="Médaillon de bœuf Wagyu accompagné d'herbes fraîches"
-                 loading="lazy">
+                src="assets/images-menu/essence.webp"
+                alt="Médaillon de bœuf Wagyu"
+                loading="lazy">
 
             <div class="editorial__aside">
 
@@ -273,13 +256,9 @@
           </div>
 
           <img class="editorial__image editorial__image--cellar"
-               src="assets/images/cellar-800.webp"
-               srcset="assets/images/cellar-400.webp 400w,
-                       assets/images/cellar-800.webp 800w"
-               sizes="(min-width: 760px) 45vw, 100vw"
-               width="800" height="1000"
-               alt="Cave à vins éclairée par un projecteur"
-               loading="lazy">
+              src="assets/images-menu/liquid.webp"
+              alt="Cave à vins du restaurant"
+              loading="lazy">
 
         </div>
       </div>
@@ -331,37 +310,24 @@
 
 
   <!-- Pied de page -->
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
+  <footer class="site-footer container">
+      <p class="site-footer__brand">L'Eclipse</p>
+      <small class="site-footer__copyright">© 2026 L'Eclipse. Tout droit réservé.</small>
 
-      <a class="wordmark" href="index.html">L’ÉCLIPSE</a>
+      <ul class="site-footer__links site-footer__links--legal">
+        <li>Privacy</li>
+        <li>Terms</li>
+        <li>Press</li>
+        <li><a href="mailto:contact@leclipse.example">Contacte <span class="visually-hidden">(by email)</span></a></li>
+      </ul>
+      <ul class="site-footer__links site-footer__links--social">
+        <li><a href="https://www.instagram.com/">Instagram</a></li>
+        <li><a href="https://twitter.com/">Twitter</a></li>
+      </ul>
 
-      <nav aria-label="Navigation de pied de page">
-        <ul class="site-nav__list">
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="menu.html" aria-current="page">Menu</a></li>
-          <li><a href="about.html">Philosophie</a></li>
-          <li><a href="#experience">Contact</a></li>
-        </ul>
-      </nav>
-
-      <p class="site-footer__copyright">
-        © 2026 L’Éclipse — Projet étudiant.
-      </p>
-
-      <p class="site-footer__credit">
-        Maquette :
-        <a href="https://www.figma.com/design/fbqm4ppyA8IP8EgGqMp8LS/Restaurant-Website-Template--Community-?node-id=0-1">
-          Restaurant Website Template
-        </a>
-        par Bhavesh Bhakta —
-        <a href="https://creativecommons.org/licenses/by/4.0/">
-          CC BY 4.0
-        </a>.
-      </p>
-
-    </div>
-  </footer>
+      <a class="button button--raised site-footer__reserve" href="#reserve">Reserver</a>
+      <p class="site-footer__credit">Design: <a href="https://www.figma.com/community/file/1643638758686893585/restaurant-website-template">“Restaurant Website Template (L'Eclipse)”</a> by Bhavesh Bhakta, Figma Community, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Integrated with the Penumbra framework.</p>
+    </footer>
 
   <!-- Fenêtre de réservation -->
   <dialog class="dialog" id="reservation" aria-labelledby="reservation-title">
