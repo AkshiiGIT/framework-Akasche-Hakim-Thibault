@@ -14,6 +14,7 @@ Projet du module Langages HTML & CSS avancés (ESGI, 3AW).
 | Hakim CHEBAB | HakimChe | L'Eclipse Journal |
 | Akasche MAHINTAN | AkshiiGit | L'Eclipse Chef & Philosophy |
 | Thibault CLEMENT | ThibaultCle | L'Eclipse Menu |
+| Ismaël ZEROUALI | Isma0216 | L'Eclipse Gallery |
 
 ## Lancer le projet
 
