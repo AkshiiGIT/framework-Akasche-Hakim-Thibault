@@ -1,7 +1,7 @@
 @use "../abstracts" as *;
 
 // Galerie (page Gallery de la maquette) : ouverture avec filtres,
-// mosaïque de photos, bouton « Load more » et visionneuse.
+// mosaïque de photos, bouton « Voir plus » et visionneuse.
 // <fw-gallery class="gallery">
 //   <header class="gallery__intro">surtitre, titre, chapeau, filtres</header>
 //   <ul class="gallery__grid">
@@ -12,7 +12,7 @@
 //       </figure>
 //     </li>
 //   </ul>
-//   <div class="gallery__more" data-gallery-more hidden><button class="button button--link">Load more</button></div>
+//   <div class="gallery__more" data-gallery-more hidden><button class="button button--link">Voir plus</button></div>
 //   <dialog class="lightbox">…</dialog>
 // </fw-gallery>
 
@@ -21,7 +21,7 @@
 // Le placement automatique suit l'ordre du HTML : pas de « order »
 // ni de grid-auto-flow: dense, l'ordre de tabulation reste celui
 // qu'on voit (WCAG 2.4.3).
-// Sans JavaScript : les filtres et « Load more » sont masqués et
+// Sans JavaScript : les filtres et « Voir plus » sont masqués et
 // toutes les photos sont affichées ; chaque vignette est un lien
 // vers la grande photo.
 @layer components {
@@ -99,7 +99,7 @@
       list-style: none;
     }
 
-    // Photos ajoutées par « Load more » : masquées au départ,
+    // Photos ajoutées par « Voir plus » : masquées au départ,
     // seulement quand JavaScript peut les afficher.
     @media (scripting: enabled) {
       &:not([data-expanded]) &__item--extra {

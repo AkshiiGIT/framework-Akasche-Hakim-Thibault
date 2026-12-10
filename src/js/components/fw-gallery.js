@@ -1,8 +1,8 @@
-// Galerie : filtres, « Load more » et visionneuse accessibles.
+// Galerie : filtres, « Voir plus » et visionneuse accessibles.
 // <fw-gallery class="gallery">
-//   <div class="gallery__filters" role="group" aria-label="Filter photos">
-//     <button class="gallery__filter" type="button" aria-pressed="true" data-filter="all">All</button>
-//     <button class="gallery__filter" type="button" aria-pressed="false" data-filter="interiors">Interiors</button>
+//   <div class="gallery__filters" role="group" aria-label="Filtrer les photos">
+//     <button class="gallery__filter" type="button" aria-pressed="true" data-filter="all">Tout</button>
+//     <button class="gallery__filter" type="button" aria-pressed="false" data-filter="interiors">Intérieurs</button>
 //   </div>
 //   <p class="visually-hidden" aria-live="polite" data-gallery-status></p>
 //   <ul class="gallery__grid">
@@ -12,21 +12,21 @@
 //     <li class="gallery__item gallery__item--extra" data-category="cuisine">…</li>
 //   </ul>
 //   <div class="gallery__more" data-gallery-more hidden>
-//     <button class="button button--link" type="button">Load more</button>
+//     <button class="button button--link" type="button">Voir plus</button>
 //   </div>
 //   <dialog class="lightbox">…</dialog>
 // </fw-gallery>
 //
-// Sans JavaScript, le CSS masque les filtres, « Load more » reste caché
+// Sans JavaScript, le CSS masque les filtres, « Voir plus » reste caché
 // (attribut hidden) et toutes les photos sont visibles : chaque
 // vignette est un simple lien vers la grande photo. Avec JavaScript :
 // - un filtre (aria-pressed) masque les photos des autres catégories
-//   et annonce le résultat (« Showing 4 photos: Interiors ») ;
-// - « Load more » affiche les photos --extra et y place le focus ;
+//   et annonce le résultat (« 4 photos affichées : Intérieurs ») ;
+// - « Voir plus » affiche les photos --extra et y place le focus ;
 // - un clic sur une vignette ouvre la visionneuse (<dialog> natif) ;
-// - « Previous » / « Next » et les flèches ← → parcourent les photos
-//   visibles ; le compteur (aria-live) annonce « Photo 2 of 6 » ;
-// - Échap, « Close » ou un clic sur le fond referment, et le focus
+// - « Précédente » / « Suivante » et les flèches ← → parcourent les photos
+//   visibles ; le compteur (aria-live) annonce « Photo 2 sur 6 » ;
+// - Échap, « Fermer » ou un clic sur le fond referment, et le focus
 //   revient sur la vignette de la photo affichée.
 class FwGallery extends HTMLElement {
   connectedCallback() {
@@ -68,7 +68,7 @@ class FwGallery extends HTMLElement {
 
     const count = this.visibleLinks().length;
     if (this.status) {
-      this.status.textContent = `Showing ${count} photos: ${active.textContent.trim()}`;
+      this.status.textContent = `${count} photos affichées : ${active.textContent.trim()}`;
     }
   }
 
@@ -166,7 +166,7 @@ class FwGallery extends HTMLElement {
     parts.push(text);
     this.caption.replaceChildren(...parts);
 
-    this.count.textContent = `Photo ${this.index + 1} of ${total}`;
+    this.count.textContent = `Photo ${this.index + 1} sur ${total}`;
   }
 }
 
