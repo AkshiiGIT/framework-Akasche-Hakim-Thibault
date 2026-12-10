@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Journal – L'Eclipse</title>
+    <meta name="description" content="Le journal de L'Eclipse : plats signatures, la cave, le chef Julian Vane et un accès en avant-première aux nouveaux menus de saison.">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/main.css">
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Aller au contenu</a>
+
+    <header class="site-header container">
+      <a class="site-header__brand" href="index.html">L'Eclipse</a>
+      <nav class="nav" aria-label="Principale">
+        <fw-nav>
+          <button class="nav__toggle" type="button" aria-controls="nav-list" aria-expanded="false">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span class="visually-hidden">Navigation</span>
+          </button>
+          <ul class="nav__list" id="nav-list">
+            <li><a class="nav__link" href="menu.html">Menu</a></li>
+            <li><a class="nav__link" href="index.html">Philosophie</a></li>
+            <!-- Pas de page Gallery dans le projet : du texte, pas un lien mort -->
+            <li class="nav__item">Galerie</li>
+            <li><a class="nav__link" href="journal.html" aria-current="page">Journal</a></li>
+          </ul>
+        </fw-nav>
+      </nav>
+      <a class="site-header__action" href="index.html#reserve">Réserver</a>
+    </header>
+
+    <main id="content">
+      <header class="hero">
+        <img class="hero__photo" src="assets/img/journal-scallop-512.webp" width="512" height="512" fetchpriority="high" alt="Une noix de Saint-Jacques snackée sur une sauce aux herbes d'un vert éclatant, garnie de jeunes pousses et de fleurs comestibles.">
+        <div class="hero__content container">
+          <h1 class="hero__title">Poésie <span class="hero__accent">en mouvement.</span></h1>
+          <div class="hero__panel">
+            <p>Une orchestration sensorielle où la lumière rencontre l'ombre, et la précision l'avant-garde. Bienvenue à l'aube d'une nouvelle ère culinaire.</p>
+            <a class="button button--link" href="menu.html">Voir le menu</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="bento container section">
+        <a class="bento__tile bento__tile--wide bento__media" href="menu.html">
+          <img class="bento__photo" src="assets/img/journal-signature-dish-512.webp" width="512" height="512" loading="lazy" alt="Tranches de bœuf rosé au romarin et sauce aux baies, sur une assiette sombre.">
+          <div class="bento__caption">
+            <h2 class="bento__title">Plats signatures</h2>
+            <p class="eyebrow eyebrow--light">Explorez l'art de la saveur</p>
+          </div>
+        </a>
+
+        <article class="bento__tile bento__card">
+          <p class="eyebrow">Le visionnaire</p>
+          <h2 class="bento__title">Le chef Julian Vane</h2>
+          <p>Raconter des histoires à travers les ingrédients. La philosophie de Julian repose sur le « détail invisible », cette subtile complexité qui persiste longtemps après le repas.</p>
+          <a class="button button--link" href="index.html">La philosophie</a>
+        </article>
+
+        <article class="bento__tile bento__card">
+          <h2 class="bento__title">La Cave</h2>
+          <p>Une collection de 4 000 références, consacrée aux petits producteurs et aux millésimes rares de la vallée de la Loire.</p>
+          <a class="button button--link" href="menu.html#wine">Carte des vins <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        </article>
+
+        <article class="bento__tile bento__tile--wide bento__split">
+          <img class="bento__photo bento__photo--mono" src="assets/img/journal-cellar-glass-512.webp" width="512" height="512" loading="lazy" alt="Un verre en cristal avec des glaçons et un zeste de citron, sur une table en marbre.">
+          <div class="bento__card bento__card--muted">
+            <p class="eyebrow">Expérience</p>
+            <h2 class="bento__title bento__title--italic">« Un spectacle en trois actes. »</h2>
+            <p>Du premier amuse-bouche au dernier digestif, L'Eclipse est un voyage fait de surprises orchestrées.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Pas de titre visible : une div de mise en page, pas une section.
+           La figure et sa légende portent le sens de la citation. -->
+      <div class="band section container">
+        <figure class="quote quote--large">
+          <blockquote class="quote__text">
+            <p>« La grande cuisine ne se résume pas à l'assiette. C'est la lumière qui frappe l'argenterie, le poids du linge de table et le silence entre les plats. »</p>
+          </blockquote>
+          <figcaption class="quote__caption"><cite>Harper's Bazaar</cite></figcaption>
+        </figure>
+      </div>
+
+      <section class="newsletter container section" aria-labelledby="newsletter-title">
+        <div class="newsletter__intro">
+          <h2 class="newsletter__title" id="newsletter-title">Le Journal</h2>
+          <p class="newsletter__text">Abonnez-vous pour découvrir en avant-première nos nouveaux menus de saison et nos soirées privées à la table du chef.</p>
+        </div>
+        <fw-newsletter>
+          <form class="newsletter__form">
+            <label class="eyebrow" for="newsletter-email">Adresse e-mail</label>
+            <p class="newsletter__help" id="newsletter-help">Par exemple : prenom@exemple.fr</p>
+            <div class="newsletter__field">
+              <input class="newsletter__input" id="newsletter-email" name="email" type="email" autocomplete="email" required aria-describedby="newsletter-help newsletter-error">
+              <button class="newsletter__submit" type="submit">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                <span class="visually-hidden">S'abonner</span>
+              </button>
+            </div>
+            <p class="newsletter__error" id="newsletter-error"></p>
+            <p class="newsletter__status" role="status"></p>
+          </form>
+        </fw-newsletter>
+      </section>
+    </main>
+
+    <footer class="site-footer container">
+      <p class="site-footer__brand">L'Eclipse</p>
+      <small class="site-footer__copyright">© 2026 L'Eclipse. Tous droits réservés.</small>
+      <!-- Confidentialité, Conditions et Presse n'ont pas encore de page :
+           du texte, pas des liens, pour ne promettre aucune destination (WCAG 2.4.4). -->
+      <ul class="site-footer__links site-footer__links--legal">
+        <li>Confidentialité</li>
+        <li>Conditions</li>
+        <li>Presse</li>
+        <li><a href="mailto:contact@leclipse.example">Contact <span class="visually-hidden">(par e-mail)</span></a></li>
+      </ul>
+      <ul class="site-footer__links site-footer__links--social">
+        <li><a href="https://www.instagram.com/">Instagram</a></li>
+        <li><a href="https://twitter.com/">Twitter</a></li>
+      </ul>
+      <a class="button button--raised site-footer__reserve" href="index.html#reserve">Réserver</a>
+      <p class="site-footer__credit">Maquette : « <a href="https://www.figma.com/community/file/1643638758686893585/restaurant-website-template" hreflang="en" lang="en">Restaurant Website Template (L'Eclipse)</a> » par Bhavesh Bhakta, Figma Community, sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>. Intégrée avec le framework Penumbra.</p>
+    </footer>
+  </body>
+</html>

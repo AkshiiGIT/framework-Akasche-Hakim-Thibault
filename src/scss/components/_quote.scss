@@ -46,5 +46,18 @@
       border: var(--size-border) solid var(--color-border);
       background: var(--color-surface-alt);
     }
+
+    // --large : citation seule, centrée, à la taille d'un h2 (Journal)
+    &--large {
+      align-items: center;
+      max-inline-size: var(--size-measure-wide);
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    &--large &__text {
+      font-size: var(--font-size-l);
+      line-height: 1.2;
+    }
   }
 }

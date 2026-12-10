@@ -12,5 +12,10 @@
     &--muted {
       color: var(--color-text);
     }
+
+    // --light : en blanc, sur une photo assombrie (Journal)
+    &--light {
+      color: var(--color-primary-contrast);
+    }
   }
 }

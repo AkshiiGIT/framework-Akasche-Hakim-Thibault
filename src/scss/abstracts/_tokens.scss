@@ -17,6 +17,14 @@ $colors: (
   "surface-strong": oklch(91.4% 0.001 0deg), // #E3E2E2 bloc Micro-Seasonal
   "surface-glass": oklch(100% 0 0deg / 92%), // voile sur photo (5,4:1 au pire)
   "shadow": oklch(22.5% 0.002 197deg / 12%),
+
+  // Ajout (page Journal) : voile sombre sous un texte blanc posé
+  // sur une photo (titre de la tuile « Signature Dishes »).
+  "scrim": oklch(22.5% 0.002 197deg / 75%),
+
+  // Ajout (page Journal) : messages d'erreur des formulaires.
+  // Rouge #B42318 : 6:1 sur le fond de page (WCAG 1.4.3).
+  "danger": oklch(50.6% 0.183 27.6deg),
 );
 
 $spaces: (
