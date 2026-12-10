@@ -18,9 +18,11 @@ $colors: (
   "surface-glass": oklch(100% 0 0deg / 92%), // voile sur photo (5,4:1 au pire)
   "shadow": oklch(22.5% 0.002 197deg / 12%),
 
-  // Ajout (page Journal) : voile sombre sous un texte blanc posé
-  // sur une photo (titre de la tuile « Signature Dishes »).
-  "scrim": oklch(22.5% 0.002 197deg / 75%),
+  // Ajout (page Gallery) : fond derrière la visionneuse
+  "overlay": oklch(22.5% 0.002 197deg / 88%), // #1B1C1C à 88 %
+  // Fond des étiquettes posées sur les photos (texte blanc ≥ 4,5:1).
+  // Aussi utilisé par la page Journal (titre de la tuile « Plats signatures »).
+  "scrim": oklch(22.5% 0.002 197deg / 78%),
 
   // Ajout (page Journal) : messages d'erreur des formulaires.
   // Rouge #B42318 : 6:1 sur le fond de page (WCAG 1.4.3).
